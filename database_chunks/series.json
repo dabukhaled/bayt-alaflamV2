@@ -1,0 +1,1924 @@
+{
+  "movies_info": [
+    {
+      "movies_id": "movie_1760473173902_0.08448972315013303",
+      "movies_name": "مسلسل العتاولة 2",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9fd69c95-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%b9%d8%aa%d8%a7%d9%88%d9%84%d8%a9-%d8%a7%d9%84%d8%ac%d8%b2%d8%a1-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.903Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173904_0.6592355678019156",
+      "movies_name": "مسلسل المداح 5",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c34624f9-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%ad-%d8%a3%d8%b3%d8%b7%d9%88%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d9%87%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.904Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173905_0.6240959328827745",
+      "movies_name": "مسلسل سيد الناس",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/3f208bc8-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b3%d9%8a%d8%af-%d8%a7%d9%84%d9%86%d8%a7%d8%b3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.905Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173907_0.2142642745119786",
+      "movies_name": "مسلسل فهد البطل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/4b6843cb-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%81%d9%87%d8%af-%d8%a7%d9%84%d8%a8%d8%b7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.907Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173909_0.6199111005642852",
+      "movies_name": "مسلسل اش اش",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/b78b17b2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d8%b4-%d8%a7%d8%b4",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.909Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173911_0.988230029391224",
+      "movies_name": "مسلسل حكيم باشا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bd8e0b52-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ad%d9%83%d9%8a%d9%85-%d8%a8%d8%a7%d8%b4%d8%a7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.911Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173912_0.24244193563623206",
+      "movies_name": "مسلسل كامل العدد 3",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9e4ce7e2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%83%d8%a7%d9%85%d9%84-%d8%a7%d9%84%d8%b9%d8%af%d8%af-%d8%a7%d9%84%d8%ac%d8%b2%d8%a1-%d8%a7%d9%84%d8%ab%d8%a7%d9%84%d8%ab",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.912Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173913_0.3815637395059651",
+      "movies_name": "مسلسل وتقابل حبيب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/efcce4b8-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%88%d8%aa%d9%82%d8%a7%d8%a8%d9%84-%d8%ad%d8%a8%d9%8a%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.913Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173914_0.3264945802139616",
+      "movies_name": "مسلسل 80 باكو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8f14f46e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-80-%d8%a8%d8%a7%d9%83%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.914Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173917_0.5318591269260446",
+      "movies_name": "مسلسل أشغال شقة 2",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/3ce5c87c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a3%d8%b4%d8%ba%d8%a7%d9%84-%d8%b4%d9%82%d8%a9-%d8%ac%d8%af%d8%a7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.917Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173918_0.25357110581655906",
+      "movies_name": "مسلسل البطل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0506fd2d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%a8%d8%b7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.918Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173919_0.5575121969242838",
+      "movies_name": "مسلسل النص",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/b71cb188-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%86%d8%b5",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.919Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173920_0.9842881214158214",
+      "movies_name": "مسلسل الشرنقة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/95badb1f-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%b4%d8%b1%d9%86%d9%82%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.920Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173921_0.5012261816649581",
+      "movies_name": "مسلسل الكابتن",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8c04404e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%83%d8%a7%d8%a8%d8%aa%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.921Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173922_0.8332739691165412",
+      "movies_name": "مسلسل بالدم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/1f5b62d1-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d8%a7%d9%84%d8%af%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.922Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173923_0.3629077719061091",
+      "movies_name": "مسلسل تحت سابع آرض",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/7e12e4a0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%ad%d8%aa-%d8%b3%d8%a7%d8%a8%d8%b9-%d8%a2%d8%b1%d8%b6",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.923Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173924_0.9958799440779517",
+      "movies_name": "مسلسل شهادة معاملة اطفال",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/eed8034a-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b4%d9%87%d8%a7%d8%af%d8%a9-%d9%85%d8%b9%d8%a7%d9%85%d9%84%d8%a9-%d8%a7%d8%b7%d9%81%d8%a7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.924Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173924_0.04596992294412838",
+      "movies_name": "مسلسل ظلم المصطبة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c290ba15-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b8%d9%84%d9%85-%d8%a7%d9%84%d9%85%d8%b5%d8%b7%d8%a8%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.925Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173925_0.7504996308518294",
+      "movies_name": "مسلسل عايشة الدور",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9be5e7ce-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d8%a7%d9%8a%d8%b4%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.925Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173926_0.8027848035112225",
+      "movies_name": "مسلسل عقبال عندكوا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9618ed2f-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d9%82%d8%a8%d8%a7%d9%84-%d8%b9%d9%86%d8%af%d9%83%d9%88%d8%a7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.926Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173927_0.9863674571413795",
+      "movies_name": "مسلسل قهوة المحطة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/844d8216-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%82%d9%87%d9%88%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d8%b7%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.927Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173928_0.27715855461810956",
+      "movies_name": "مسلسل نص الشعب اسمه محمد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/755b5407-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%86%d8%b5-%d8%a7%d9%84%d8%b4%d8%b9%d8%a8-%d8%a7%d8%b3%d9%85%d9%87-%d9%85%d8%ad%d9%85%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.928Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173929_0.5973832768487339",
+      "movies_name": "مسلسل منتهي الصلاحية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c43f32f3-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d9%86%d8%aa%d9%87%d9%8a-%d8%a7%d9%84%d8%b5%d9%84%d8%a7%d8%ad%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.929Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173930_0.44573374652501374",
+      "movies_name": "مسلسل الحلانجي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/334c9f19-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%ad%d9%84%d8%a7%d9%86%d8%ac%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.930Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173931_0.3385871333745669",
+      "movies_name": "مسلسل شباب امرأة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bdc34dcd-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b4%d8%a8%d8%a7%d8%a8-%d8%a7%d9%85%d8%b1%d8%a3%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.931Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173932_0.4098720906100436",
+      "movies_name": "مسلسل إخواتي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e6a96ccb-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a5%d8%ae%d9%88%d8%a7%d8%aa%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.932Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173933_0.9151437077780531",
+      "movies_name": "مسلسل حسبة عمري",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/f680eec7-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ad%d8%b3%d8%a8%d8%a9-%d8%b9%d9%85%d8%b1%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.933Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173934_0.18539401044473192",
+      "movies_name": "مسلسل ولاد الشمس",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/3a7be59a-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%88%d9%84%d8%a7%d8%af-%d8%a7%d9%84%d8%b4%d9%85%d8%b3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.934Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173935_0.26166373854931224",
+      "movies_name": "مسلسل صفحة بيضا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a479c522-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=moslsl-safha-beda",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.935Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173936_0.2555295437992615",
+      "movies_name": "موضوع عائلي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/39a61a1c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d9%88%d8%b6%d9%88%d8%b9-%d8%b9%d8%a7%d8%a6%d9%84%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.936Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173937_0.1070025083363556",
+      "movies_name": "مسلسل إقامة جبرية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9991d981-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a5%d9%82%d8%a7%d9%85%d8%a9-%d8%ac%d8%a8%d8%b1%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.937Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173938_0.6744810299205889",
+      "movies_name": "مسلسل نقطة سودة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/43e6db13-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%86%d9%82%d8%b7%d8%a9-%d8%b3%d9%88%d8%af%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.938Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173939_0.17508001397821105",
+      "movies_name": "مسلسل سراب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/591b56e6-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b3%d8%b1%d8%a7%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.939Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173939_0.43180836962053704",
+      "movies_name": "مسلسل ساعته وتاريخه",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d9159527-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b3%d8%a7%d8%b9%d8%aa%d9%87-%d9%88%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%87",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.939Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173940_0.9449194633550317",
+      "movies_name": "مسلسل القدر",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/175d08ae-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%82%d8%af%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.940Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173941_0.17583461964377511",
+      "movies_name": "مسلسل وتر حساس",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/020c2bdd-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%88%d8%aa%d8%b1-%d8%ad%d8%b3%d8%a7%d8%b3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.941Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173942_0.5650873539502502",
+      "movies_name": "مسلسل رقم سري",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/31baab86-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b1%d9%82%d9%85-%d8%b3%d8%b1%d9%8a-%d9%83%d8%a7%d9%85%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.942Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173943_0.020916905691581777",
+      "movies_name": "مسلسل العميل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/fb4515da-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%b9%d9%85%d9%8a%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.943Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173944_0.8518225326590677",
+      "movies_name": "مسلسل موعد مع الماضي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e98711a2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d9%88%d8%b9%d8%af-%d9%85%d8%b9-%d8%a7%d9%84%d9%85%d8%a7%d8%b6%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.944Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173945_0.1245187226083998",
+      "movies_name": "مسلسل صدف",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c82c0abf-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b5%d8%af%d9%81",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.945Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173946_0.4086100670605697",
+      "movies_name": "مسلسل برغم القانون",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/f0a6d1ed-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d8%b1%d8%ba%d9%85-%d8%a7%d9%84%d9%82%d8%a7%d9%86%d9%88%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.946Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173946_0.27217140181144184",
+      "movies_name": "مسلسل 6 شهور",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/1bde3812-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-6-%d8%b4%d9%87%d9%88%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.946Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173948_0.9742567336058422",
+      "movies_name": "مسلسل تيتا زوزو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8d010776-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d9%8a%d8%aa%d8%a7-%d8%b2%d9%88%d8%b2%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.948Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173948_0.9934115719907132",
+      "movies_name": "مسلسل مطعم الحبايب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a5ac4406-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d8%b7%d8%b9%d9%85-%d8%a7%d9%84%d8%ad%d8%a8%d8%a7%d9%8a%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.949Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173949_0.5039963155236329",
+      "movies_name": "مسلسل ديبو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/221bdeab-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%af%d9%8a%d8%a8%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.949Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173950_0.2235012382198004",
+      "movies_name": "مسلسل باسورد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a189555e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d8%a7%d8%b3%d9%88%d8%b1%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.950Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173951_0.0557545081086841",
+      "movies_name": "مسلسل انترفيو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9f85ed91-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%86%d8%aa%d8%b1%d9%81%d9%8a%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.951Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173952_0.659325316423046",
+      "movies_name": "مسلسل ليلى مترجم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/2e7ae9cf-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%84%d9%8a%d9%84%d9%89-%d9%85%d8%aa%d8%b1%d8%ac%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.952Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173956_0.7023525337014368",
+      "movies_name": "بنات الثانوي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ff3aa294-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a8%d9%86%d8%a7%d8%aa-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%88%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.956Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173958_0.07371020775879811",
+      "movies_name": "مسلسل عمر افندي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a1aedac1-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d9%85%d8%b1-%d8%a7%d9%81%d9%86%d8%af%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.958Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173959_0.42602512804369874",
+      "movies_name": "مسلسل حكاية ليلة مترجم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d6d30cd0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ad%d9%83%d8%a7%d9%8a%d8%a9-%d9%84%d9%8a%d9%84%d8%a9-%d9%85%d8%aa%d8%b1%d8%ac%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.959Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173960_0.2159369329870977",
+      "movies_name": "مسلسل عندما يعشق الرجال",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/b52a453d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d9%86%d8%af%d9%85%d8%a7-%d9%8a%d8%b9%d8%b4%d9%82-%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.960Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173961_0.9922049810581328",
+      "movies_name": "مسلسل خريف القلب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bf019995-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ae%d8%b1%d9%8a%d9%81-%d8%a7%d9%84%d9%82%d9%84%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.961Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173964_0.3371283556497138",
+      "movies_name": "حب بلا حدود مترجم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e4e2bba6-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ad%d8%a8-%d8%a8%d9%84%d8%a7-%d8%ad%d8%af%d9%88%d8%af-%d9%85%d8%aa%d8%b1%d8%ac%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.964Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173966_0.1478778783133049",
+      "movies_name": "مسلسل بيت العنكبوت",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/f6bed9f0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d9%8a%d8%aa-%d8%a7%d9%84%d8%b9%d9%86%d9%83%d8%a8%d9%88%d8%aa",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.966Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173967_0.9873345565658054",
+      "movies_name": "مسلسل ست شباب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9a8c9924-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b3%d8%aa-%d8%b4%d8%a8%d8%a7%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.967Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173968_0.9783995316296266",
+      "movies_name": "المؤسس عثمان مترجم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/80f59e0e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%85%d8%a4%d8%b3%d8%b3-%d8%b9%d8%ab%d9%85%d8%a7%d9%86-%d9%85%d8%aa%d8%b1%d8%ac%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.968Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173969_0.10946143918448603",
+      "movies_name": "مسلسل بدم بارد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/150c31a7-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d8%af%d9%85-%d8%a8%d8%a7%d8%b1%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.969Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173971_0.8258979567684799",
+      "movies_name": "مسلسل لعبة حب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bbc7cc44-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%84%d8%b9%d8%a8%d8%a9-%d8%ad%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.971Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173972_0.7420539197573761",
+      "movies_name": "مسلسل الوصفة السحرية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/181329ed-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%88%d8%b5%d9%81%d8%a9-%d8%a7%d9%84%d8%b3%d8%ad%d8%b1%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.972Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173973_0.9023870870511458",
+      "movies_name": "مسلسل مفترق طرق",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/41d59658-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d9%81%d8%aa%d8%b1%d9%82-%d8%b7%d8%b1%d9%82",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.973Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173974_0.21294586940776428",
+      "movies_name": "مسلسل دواعي السفر",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/3ead37ff-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%af%d9%88%d8%a7%d8%b9%d9%8a-%d8%a7%d9%84%d8%b3%d9%81%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.974Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173975_0.1684548829780037",
+      "movies_name": "البيت بيتي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/23c15eec-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%a8%d9%8a%d8%aa-%d8%a8%d9%8a%d8%aa%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.975Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173976_0.24690498535598004",
+      "movies_name": "مسلسل كوبرا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/b25556ca-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%83%d9%88%d8%a8%d8%b1%d8%a7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.976Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173977_0.5673627280999982",
+      "movies_name": "مسلسل الحشاشين",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d40b4254-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%ad%d8%b4%d8%a7%d8%b4%d9%8a%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.977Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173978_0.20340974354163666",
+      "movies_name": "مسلسل العتاولة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/22e30234-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%b9%d8%aa%d8%a7%d9%88%d9%84%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.978Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173979_0.24776120216315833",
+      "movies_name": "مسلسل الكبير اوي 8",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a8010a42-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%83%d8%a8%d9%8a%d8%b1-%d8%a7%d9%88%d9%8a-8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.979Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173979_0.8364186125698725",
+      "movies_name": "مسلسل المعلم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e415bf6e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%b9%d9%84%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.979Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173980_0.05284093551074265",
+      "movies_name": "مسلسل المداح",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/97e99e66-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%ad",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.980Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173982_0.7571908358046608",
+      "movies_name": "مسلسل حق عرب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a6bc977a-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ad%d9%82-%d8%b9%d8%b1%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.982Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173983_0.506734049836364",
+      "movies_name": "مسلسل بيت الرفاعي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e377c8f5-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d9%8a%d8%aa-%d8%a7%d9%84%d8%b1%d9%81%d8%a7%d8%b9%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.983Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173984_0.2872492121079706",
+      "movies_name": "برنامج رامز جاب من الاخر",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9aa0fa19-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a8%d8%b1%d9%86%d8%a7%d9%85%d8%ac-%d8%b1%d8%a7%d9%85%d8%b2-%d8%ac%d8%a7%d8%a8-%d9%85%d9%86-%d8%a7%d9%84%d8%a7%d8%ae%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.984Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173985_0.5496300777969199",
+      "movies_name": "مسلسل اعلى نسبة مشاهدة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cf0dd191-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d8%b9%d9%84%d9%89-%d9%86%d8%b3%d8%a8%d8%a9-%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.985Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173986_0.5597242463696879",
+      "movies_name": "مسلسل نعمة الافوكاتو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/b1c3ca0c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%86%d8%b9%d9%85%d8%a9-%d8%a7%d9%84%d8%a7%d9%81%d9%88%d9%83%d8%a7%d8%aa%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.986Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173987_0.9740968917629985",
+      "movies_name": "مسلسل لحظة غضب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c33ade35-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%84%d8%ad%d8%b8%d8%a9-%d8%ba%d8%b6%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.987Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173988_0.2313917042487844",
+      "movies_name": "مسلسل اشغال شقة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/1a0fb284-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d8%b4%d8%ba%d8%a7%d9%84-%d8%b4%d9%82%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.988Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173988_0.2616066339448033",
+      "movies_name": "مسلسل صلة رحم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/2f833f06-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b5%d9%84%d8%a9-%d8%b1%d8%ad%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.988Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173989_0.2779466206618869",
+      "movies_name": "مسلسل ولاد بديعة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/145d2572-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%88%d9%84%d8%a7%d8%af-%d8%a8%d8%af%d9%8a%d8%b9%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.989Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173990_0.580589362184857",
+      "movies_name": "مسلسل بدون سابق انذار",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8b9a8622-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d8%af%d9%88%d9%86-%d8%b3%d8%a7%d8%a8%d9%82-%d8%a7%d9%86%d8%b0%d8%a7%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.990Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173991_0.3903956042897636",
+      "movies_name": "مسلسل العربجي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/557a4716-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%b9%d8%b1%d8%a8%d8%ac%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.991Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173992_0.5388653868032595",
+      "movies_name": "مسلسل مسار اجباري",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/de805fc3-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d8%b3%d8%a7%d8%b1-%d8%a7%d8%ac%d8%a8%d8%a7%d8%b1%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.992Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173993_0.3221492434309553",
+      "movies_name": "مسلسل بابا جه",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/497fa54e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d8%a7%d8%a8%d8%a7-%d8%ac%d9%87",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.993Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173994_0.9606310345130566",
+      "movies_name": "مسلسل 2024",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/09611edc-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-2024",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.994Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173994_0.6200051573892911",
+      "movies_name": "مسلسل محارب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/804480d0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d8%ad%d8%a7%d8%b1%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.994Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173995_0.4731984224363225",
+      "movies_name": "مسلسل امبراطورية م",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/451af14c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%85%d8%a8%d8%b1%d8%a7%d8%b7%d9%88%d8%b1%d9%8a%d8%a9-%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.995Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173996_0.6052734243719547",
+      "movies_name": "مسلسل بقينا اتنين",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cb8c1faa-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a8%d9%82%d9%8a%d9%86%d8%a7-%d8%a7%d8%aa%d9%86%d9%8a%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.996Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173997_0.14435145591594256",
+      "movies_name": "مسلسل رحيل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ad0d1a6c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b1%d8%ad%d9%8a%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.997Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173998_0.7825602843995836",
+      "movies_name": "مسلسل صيد العقارب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d06d43d2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b5%d9%8a%d8%af-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.998Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473173999_0.5106027638962861",
+      "movies_name": "مسلسل فراولة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/72d90f74-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%81%d8%b1%d8%a7%d9%88%d9%84%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:33.999Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174000_0.6486875922187545",
+      "movies_name": "مسلسل مليحة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/66922d28-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%85%d9%84%d9%8a%d8%ad%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.000Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174001_0.9678569824388095",
+      "movies_name": "مسلسل سر الهي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0b8e40ac-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b3%d8%b1-%d8%a7%d9%84%d9%87%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.001Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174002_0.650385375910597",
+      "movies_name": "مسلسل خالد نور وولده نور خالد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/3395f89d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ae%d8%a7%d9%84%d8%af-%d9%86%d9%88%d8%b1-%d9%88%d9%88%d9%84%d8%af%d9%87-%d9%86%d9%88%d8%b1-%d8%ae%d8%a7%d9%84%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.002Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174003_0.06376150339265674",
+      "movies_name": "مسلسل جودر",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c083195c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d9%81-%d9%84%d9%8a%d9%84%d8%a9-%d9%88%d9%84%d9%8a%d9%84%d8%a9-%d8%ac%d9%88%d8%af%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.003Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174004_0.23023731115521706",
+      "movies_name": "مسلسل غالية ب100 راجل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/74b24cff-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ba%d8%a7%d9%84%d9%8a%d8%a9-%d8%a8100-%d8%b1%d8%a7%d8%ac%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.004Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174005_0.03671790834815525",
+      "movies_name": "مسلسل قلع الحجر",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/4fbf60be-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%82%d9%84%d8%b9-%d8%a7%d9%84%d8%ad%d8%ac%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.005Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174006_0.9164473829057381",
+      "movies_name": "مسلسل تاج",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/676eb73d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d8%a7%d8%ac",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.006Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174010_0.8243873347263269",
+      "movies_name": "الزند: ذئب العاصي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a72fe304-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%b2%d9%86%d8%af-%d8%b0%d8%a6%d8%a8-%d8%a7%d9%84%d8%b9%d8%a7%d8%b5%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.010Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174011_0.9650899421506955",
+      "movies_name": "واخيراً",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bd6a186e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%88%d8%a7%d8%ae%d9%8a%d8%b1%d8%a7%d9%8b",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.011Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174013_0.47133733967813884",
+      "movies_name": "تغيير جو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8925da0d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%aa%d8%ba%d9%8a%d9%8a%d8%b1-%d8%ac%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.013Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174015_0.3204818804277656",
+      "movies_name": "طائر الرفراف",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bc9395c4-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b7%d8%a7%d8%a6%d8%b1-%d8%a7%d9%84%d8%b1%d9%81%d8%b1%d8%a7%d9%81",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.015Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174018_0.8389848453901533",
+      "movies_name": "جريمة قلب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ec91f28a-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ac%d8%b1%d9%8a%d9%85%d8%a9-%d9%82%d9%84%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.018Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174019_0.3287979144969859",
+      "movies_name": "تحت الوصاية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/808898c2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%aa%d8%ad%d8%aa-%d8%a7%d9%84%d9%88%d8%b5%d8%a7%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.019Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174021_0.7990035183621816",
+      "movies_name": "الهرشة السابعة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8563acdc-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%87%d8%b1%d8%b4%d8%a9-%d8%a7%d9%84%d8%b3%d8%a7%d8%a8%d8%b9%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.021Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174022_0.38684415616282775",
+      "movies_name": "تلت التلاتة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/f35c178c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%aa%d9%84%d8%aa-%d8%a7%d9%84%d8%aa%d9%84%d8%a7%d8%aa%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.022Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174023_0.3290097693587005",
+      "movies_name": "عملة نادرة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9561399c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b9%d9%85%d9%84%d8%a9-%d9%86%d8%a7%d8%af%d8%b1%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.023Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174025_0.003173019733636373",
+      "movies_name": "سره الباتع",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cf6e99df-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d8%b1%d9%87-%d8%a7%d9%84%d8%a8%d8%a7%d8%aa%d8%b9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.025Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174026_0.6461089782265361",
+      "movies_name": "حضرة العمدة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cc29eafd-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ad%d8%b6%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d9%85%d8%af%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.026Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174027_0.5566610298875726",
+      "movies_name": "الف حمد الله على السلامة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0967c45a-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%81-%d8%ad%d9%85%d8%af-%d8%a7%d9%84%d9%84%d9%87-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%b3%d9%84%d8%a7%d9%85%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.027Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174028_0.34234624926857726",
+      "movies_name": "جميلة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cac32aec-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ac%d9%85%d9%8a%d9%84%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.028Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174028_0.1696017916806326",
+      "movies_name": "ستهم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/677fd6bc-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d8%aa%d9%87%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.028Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174029_0.10151474420108086",
+      "movies_name": "اكس لانس",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/eba8b460-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%83%d8%b3-%d9%84%d8%a7%d9%86%d8%b3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.029Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174030_0.7195870329762318",
+      "movies_name": "رشيد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a849cf75-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b1%d8%b4%d9%8a%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.030Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174032_0.4854769546116321",
+      "movies_name": "للموت",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cfbde960-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%84%d9%84%d9%85%d9%88%d8%aa",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.032Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174033_0.8364305581760523",
+      "movies_name": "الصفارة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/74b7a6be-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%b5%d9%81%d8%a7%d8%b1%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.033Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174034_0.1285345007482983",
+      "movies_name": "النكران",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ba11e788-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%86%d9%83%d8%b1%d8%a7%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.034Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174035_0.19381937726880827",
+      "movies_name": "مربى العز",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d41b197b-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b1%d8%a8%d9%89-%d8%a7%d9%84%d8%b9%d8%b2",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.035Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174036_0.0718686595145227",
+      "movies_name": "طاش ماطاش",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/77319b20-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b7%d8%a7%d8%b4-%d9%85%d8%a7%d8%b7%d8%a7%d8%b4",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.036Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174037_0.09888007988772085",
+      "movies_name": "مقابلة مع السيد ادم 2",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0d3302db-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d9%82%d8%a7%d8%a8%d9%84%d8%a9-%d9%85%d8%b9-%d8%a7%d9%84%d8%b3%d9%8a%d8%af-%d8%a7%d8%af%d9%85-2",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.037Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174038_0.33191291978792004",
+      "movies_name": "كامل العدد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/229706b0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%83%d8%a7%d9%85%d9%84-%d8%a7%d9%84%d8%b9%d8%af%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.038Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174039_0.45829239160692103",
+      "movies_name": "رسالة الامام",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/6488f512-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b1%d8%b3%d8%a7%d9%84%d8%a9-%d8%a7%d9%84%d8%a7%d9%85%d8%a7%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.039Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174040_0.12271717132702853",
+      "movies_name": "حياتي المثالية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/fcdf0d11-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ad%d9%8a%d8%a7%d8%aa%d9%8a-%d8%a7%d9%84%d9%85%d8%ab%d8%a7%d9%84%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.040Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174041_0.36045220051607507",
+      "movies_name": "دفعة لندن",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/17d6b2f8-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%af%d9%81%d8%b9%d8%a9-%d9%84%d9%86%d8%af%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.041Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174041_0.5537782678888167",
+      "movies_name": "النون وما يعلمون",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/17552b11-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%86%d9%88%d9%86-%d9%88%d9%85%d8%a7-%d9%8a%d8%b9%d9%84%d9%85%d9%88%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.041Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174042_0.09640571902231798",
+      "movies_name": "وعود سخية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/5b6ab24c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%88%d8%b9%d9%88%d8%af-%d8%b3%d8%ae%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.042Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174043_0.6354275009385391",
+      "movies_name": "مذكرات زوج",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/10f0cb4c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b0%d9%83%d8%b1%d8%a7%d8%aa-%d8%b2%d9%88%d8%ac",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.043Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174044_0.013533917000612239",
+      "movies_name": "النار بالنار",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/34de8da7-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%86%d8%a7%d8%b1-%d8%a8%d8%a7%d9%84%d9%86%d8%a7%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.044Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174045_0.8712261313729147",
+      "movies_name": "الصندوق",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a76b1b2c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%b5%d9%86%d8%af%d9%88%d9%82",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.045Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174046_0.4649644696507864",
+      "movies_name": "سفر برلك",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/094a3911-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d9%81%d8%b1-%d8%a8%d8%b1%d9%84%d9%83",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.046Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174047_0.15689796216138552",
+      "movies_name": "جلطة 5 : كبرت العيلة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/04ec3691-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ac%d9%84%d8%b7%d8%a9-5-%d9%83%d8%a8%d8%b1%d8%aa-%d8%a7%d9%84%d8%b9%d9%8a%d9%84%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.047Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174048_0.7163613924326746",
+      "movies_name": "حارة القبة 3",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c7aa8f53-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ad%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d9%82%d8%a8%d8%a9-3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.048Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174049_0.056222387207259805",
+      "movies_name": "خان الذهب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/66644cf5-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ae%d8%a7%d9%86-%d8%a7%d9%84%d8%b0%d9%87%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.049Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174050_0.5737942661572798",
+      "movies_name": "ابتسم ايها الجنرال",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/6e976a72-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d8%a8%d8%aa%d8%b3%d9%85-%d8%a7%d9%8a%d9%87%d8%a7-%d8%a7%d9%84%d8%ac%d9%86%d8%b1%d8%a7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.050Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174051_0.9601400388843029",
+      "movies_name": "مال الدنيا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/f076a704-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%a7%d9%84-%d8%a7%d9%84%d8%af%d9%86%d9%8a%d8%a7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.051Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174052_0.19044534486357279",
+      "movies_name": "بغداد الجديدة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a024fdd5-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a8%d8%ba%d8%af%d8%a7%d8%af-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.052Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174053_0.46465548312961547",
+      "movies_name": "تاتو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8bcaacb0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%aa%d8%a7%d8%aa%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.053Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174054_0.1461008057600568",
+      "movies_name": "للا السندريلا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/09a47cfe-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%84%d9%84%d8%a7-%d8%a7%d9%84%d8%b3%d9%86%d8%af%d8%b1%d9%8a%d9%84%d8%a7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.054Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174055_0.21823112866083716",
+      "movies_name": "مجنون سارة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9fbd1462-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%ac%d9%86%d9%88%d9%86-%d8%b3%d8%a7%d8%b1%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.055Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174056_0.7904311236390734",
+      "movies_name": "ليلة السقوط",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/71008fb2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%84%d9%8a%d9%84%d8%a9-%d8%a7%d9%84%d8%b3%d9%82%d9%88%d8%b7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.056Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174057_0.23436531726369492",
+      "movies_name": "مجاريح",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/1467c988-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%ac%d8%a7%d8%b1%d9%8a%d8%ad",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.057Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174058_0.2372237206948673",
+      "movies_name": "ليل ام البنات",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8d803f42-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%84%d9%8a%d9%84-%d8%a7%d9%85-%d8%a7%d9%84%d8%a8%d9%86%d8%a7%d8%aa",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.058Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174058_0.11854351736327495",
+      "movies_name": "نون النسوة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/283e88e3-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%86%d9%88%d9%86-%d8%a7%d9%84%d9%86%d8%b3%d9%88%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.059Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174059_0.008598700547683857",
+      "movies_name": "المتمرد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ad0a820d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%85%d8%aa%d9%85%d8%b1%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.059Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174060_0.031112564548780863",
+      "movies_name": "كذبة ابريل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/7f7ad20b-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%83%d8%b0%d8%a8%d8%a9-%d8%a7%d8%a8%d8%b1%d9%8a%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.060Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174062_0.37534432384548466",
+      "movies_name": "منزل 12",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bd78d92e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d9%86%d8%b2%d9%84-12",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.062Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174065_0.3751492537150305",
+      "movies_name": "مسلسل صدفة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/47fe8094-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b5%d8%af%d9%81%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.065Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174066_0.19088997727057722",
+      "movies_name": "مسلسل جري الوحوش",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9f2a29c8-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ac%d8%b1%d9%8a-%d8%a7%d9%84%d9%88%d8%ad%d9%88%d8%b4",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.066Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174066_0.08972421576595846",
+      "movies_name": "مسلسل لانش بوكس",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/c3ca910f-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d9%84%d8%a7%d9%86%d8%b4-%d8%a8%d9%88%d9%83%d8%b3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.066Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174067_0.022685663732159855",
+      "movies_name": "مسلسل تل الراهب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/79587bce-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%aa%d9%84-%d8%a7%d9%84%d8%b1%d8%a7%d9%87%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.067Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174068_0.70731087315069",
+      "movies_name": "مسلسل عتبات البهجة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/edc439ba-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b9%d8%aa%d8%a8%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d9%87%d8%ac%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.068Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174069_0.8765455860302318",
+      "movies_name": "مسلسل الخائن",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/7a21d84d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%ae%d8%a7%d8%a6%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.069Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174070_0.39615156506808835",
+      "movies_name": "مسلسل جعفر العمدة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/51dbb463-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ac%d8%b9%d9%81%d8%b1-%d8%a7%d9%84%d8%b9%d9%85%d8%af%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.070Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174071_0.18204601648478325",
+      "movies_name": "مسلسل وبينا ميعاد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/f77edefe-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%88%d8%a8%d9%8a%d9%86%d8%a7-%d9%85%d9%8a%d8%b9%d8%a7%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.071Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174071_0.6302612920558848",
+      "movies_name": "مسلسل حالة خاصة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/6addaf52-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ad%d8%a7%d9%84%d8%a9-%d8%ae%d8%a7%d8%b5%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.071Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174072_0.6232519225730713",
+      "movies_name": "مسلسل بطن الحوت",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/7a04eeba-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a8%d8%b7%d9%86-%d8%a7%d9%84%d8%ad%d9%88%d8%aa",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.072Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174073_0.2584076509567854",
+      "movies_name": "مسلسل زينهم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/acca76e0-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b2%d9%8a%d9%86%d9%87%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.073Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174074_0.8386640600377719",
+      "movies_name": "مسلسل العودة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ded67990-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%a7%d9%84%d8%b9%d9%88%d8%af%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.074Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174075_0.9096835239124517",
+      "movies_name": "مسلسل صوت وصورة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d3c5f13c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=moslsl-sot-w-sora",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.075Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174076_0.09650256061251872",
+      "movies_name": "مسلسل امر اخلاء 3",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/3d025fd6-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%85%d8%b1-%d8%a7%d8%ae%d9%84%d8%a7%d8%a1-3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.076Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174076_0.14416144262005437",
+      "movies_name": "بالطو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d7e3fc96-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a8%d8%a7%d9%84%d8%b7%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.076Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174077_0.17592073294984722",
+      "movies_name": "على باب العمارة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/246fa880-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b9%d9%84%d9%89-%d8%a8%d8%a7%d8%a8-%d8%a7%d9%84%d8%b9%d9%85%d8%a7%d8%b1%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.077Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174078_0.40368061453318416",
+      "movies_name": "كريستال",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/9dfc3d65-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%83%d8%b1%d9%8a%d8%b3%d8%aa%d8%a7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.078Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174079_0.8279765679715548",
+      "movies_name": "نصي التاني",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/36e354d2-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%86%d8%b5%d9%8a-%d8%a7%d9%84%d8%aa%d8%a7%d9%86%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.079Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174080_0.8609683606489237",
+      "movies_name": "ماتيجي نشوف",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0b75b78e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%a7%d8%aa%d9%8a%d8%ac%d9%8a-%d9%86%d8%b4%d9%88%d9%81",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.080Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174081_0.40508287035786383",
+      "movies_name": "سفاح الجيزة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/77885558-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d9%81%d8%a7%d8%ad-%d8%a7%d9%84%d8%ac%d9%8a%d8%b2%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.081Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174082_0.8886024172547997",
+      "movies_name": "عيشها بفرحة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/24bb74f6-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b9%d9%8a%d8%b4%d9%87%d8%a7-%d8%a8%d9%81%d8%b1%d8%ad%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.082Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174083_0.5025748034823622",
+      "movies_name": "سيب وأنا أسيب",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/691c3393-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d9%8a%d8%a8-%d9%88%d8%a3%d9%86%d8%a7-%d8%a3%d8%b3%d9%8a%d8%a8",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.083Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174084_0.9457699739396497",
+      "movies_name": "حدث بالفعل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e279ef6c-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ad%d8%af%d8%ab-%d8%a8%d8%a7%d9%84%d9%81%d8%b9%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.084Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174085_0.47603762681119366",
+      "movies_name": "الفريدو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0eb4887e-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%81%d8%b1%d9%8a%d8%af%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.085Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174086_0.1801722822126628",
+      "movies_name": "مسلسل ثانوية النسيم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0c97281a-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%ab%d8%a7%d9%86%d9%88%d9%8a%d8%a9-%d8%a7%d9%84%d9%86%d8%b3%d9%8a%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.086Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174087_0.31038130480614623",
+      "movies_name": "مسلسل طبيبة شرعية",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e1ca0b3b-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%85%d8%b3%d9%84%d8%b3%d9%84-%d8%b7%d8%a8%d9%8a%d8%a8%d8%a9-%d8%b4%d8%b1%d8%b9%d9%8a%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.087Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174088_0.8901969802266254",
+      "movies_name": "لية لا",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a7d235b9-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=leh-la",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.088Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174089_0.9080714308108625",
+      "movies_name": "الاصلي",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0d89d4b4-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%a7%d8%b5%d9%84%d9%8a",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.089Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174089_0.7734089858905255",
+      "movies_name": "اللعبة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/cbcf14c6-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%84%d8%b9%d8%a8%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.089Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174090_0.7840157622634376",
+      "movies_name": "مسلسل الكبير اوي 7",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8ededdea-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%83%d8%a8%d9%8a%d8%b1-%d8%a7%d9%88%d9%8a-7",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.090Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174091_0.6970119174297461",
+      "movies_name": "مشوار الونش",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/534f1598-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%88%d9%86%d8%b4",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.091Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174092_0.040239624953806286",
+      "movies_name": "ريفو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/a34899e8-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b1%d9%8a%d9%81%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.092Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174093_0.9742793148770449",
+      "movies_name": "الاجهر",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/1413d769-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%a7%d8%ac%d9%87%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.093Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174094_0.2421306142846782",
+      "movies_name": "سوتس",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/942ce9a9-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d9%88%d8%aa%d8%b3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.094Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174095_0.9475875152336443",
+      "movies_name": "وسط البلد",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/abed0bcc-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%88%d8%b3%d8%b7-%d8%a7%d9%84%d8%a8%d9%84%d8%af",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.095Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174096_0.9617290763905688",
+      "movies_name": "الكتيبة 101",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/8de95779-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%83%d8%aa%d9%8a%d8%a8%d8%a9-101",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.096Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174097_0.6790371730232545",
+      "movies_name": "رمضان كريم",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/469eb30b-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b1%d9%85%d8%b6%d8%a7%d9%86-%d9%83%d8%b1%d9%8a%d9%85",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.097Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174098_0.6563873234814758",
+      "movies_name": "المداح 3",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d7991b2f-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d9%85%d8%af%d8%a7%d8%ad-3",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.098Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174099_0.887406814349644",
+      "movies_name": "الثمن",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/ec0a953d-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%ab%d9%85%d9%86",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.099Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174100_0.6412444035765529",
+      "movies_name": "One Piece",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/91a7885b-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=one-piece",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.100Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174101_0.07790080688742096",
+      "movies_name": "بابا المجال",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/99bd89f8-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a8%d8%a7%d8%a8%d8%a7-%d8%a7%d9%84%d9%85%d8%ac%d8%a7%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.101Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174102_0.2990720250354102",
+      "movies_name": "كشف مستعجل",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/94fbea81-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d9%83%d8%b4%d9%81-%d9%85%d8%b3%d8%aa%d8%b9%d8%ac%d9%84",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.102Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174102_0.7524688988329998",
+      "movies_name": "سوق الكانتو",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/bd481592-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b3%d9%88%d9%82-%d8%a7%d9%84%d9%83%d8%a7%d9%86%d8%aa%d9%88",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.102Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174103_0.7280938878142003",
+      "movies_name": "ضرب نار",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/d5ce0ed6-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b6%d8%b1%d8%a8-%d9%86%d8%a7%d8%b1",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.103Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174104_0.9687859428958567",
+      "movies_name": "علاقة مشروعة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/0e7508cd-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%b9%d9%84%d8%a7%d9%82%d8%a9-%d9%85%d8%b4%d8%b1%d9%88%d8%b9%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.104Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174105_0.5508832705100557",
+      "movies_name": "توبة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/aabe7bbd-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%aa%d9%88%d8%a8%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.105Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174106_0.6748683274507068",
+      "movies_name": "الغرفة 207",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/88f53262-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%a7%d9%84%d8%ba%d8%b1%d9%81%d8%a9-207",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.106Z",
+      "isFavorite": false
+    },
+    {
+      "movies_id": "movie_1760473174107_0.21684290014957797",
+      "movies_name": "جت سليمة",
+      "movies_img": "https://bte.dramacafe-tv.net/uploads/thumbs/e883aad7-1.jpg",
+      "movies_href": "https://bte.dramacafe-tv.net/view-serie.php?name=%d8%ac%d8%aa-%d8%b3%d9%84%d9%8a%d9%85%d8%a9",
+      "movies_category": "series",
+      "movies_hidden": false,
+      "dateAdded": "2025-10-14T20:19:34.107Z",
+      "isFavorite": false
+    }
+  ]
+}
