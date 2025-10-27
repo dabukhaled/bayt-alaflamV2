@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار نظام التخزين المحسّن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button.danger {
+            background: #e74c3c;
+        }
+        
+        button.danger:hover {
+            background: #c0392b;
+        }
+        
+        button.success {
+            background: #27ae60;
+        }
+        
+        button.success:hover {
+            background: #229954;
+        }
+        
+        .result {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .result pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 اختبار نظام التخزين المحسّن</h1>
+        <p class="subtitle">اختبار شامل لنظام IndexedDB الجديد</p>
+        
+        <!-- اختبار التهيئة -->
+        <div class="test-section">
+            <h2>1️⃣ اختبار التهيئة</h2>
+            <button onclick="testInitialization()">اختبار تهيئة StorageManager</button>
+            <div id="init-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- اختبار الحفظ -->
+        <div class="test-section">
+            <h2>2️⃣ اختبار الحفظ</h2>
+            <button onclick="testSaveSampleData()">حفظ بيانات تجريبية (100 فيلم)</button>
+            <button onclick="testSaveLargeData()">حفظ بيانات كبيرة (1000 فيلم)</button>
+            <div class="progress-bar" id="save-progress" style="display:none;">
+                <div class="progress-fill" id="save-progress-fill" style="width:0%;">0%</div>
+            </div>
+            <div id="save-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- اختبار الجلب -->
+        <div class="test-section">
+            <h2>3️⃣ اختبار الجلب</h2>
+            <button onclick="testGetAllMovies()">جلب جميع الأفلام</button>
+            <button onclick="testGetMoviesByCategory()">جلب أفلام قسم معين</button>
+            <div id="get-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- اختبار البيانات الوصفية -->
+        <div class="test-section">
+            <h2>4️⃣ اختبار البيانات الوصفية</h2>
+            <button onclick="testMetadata()">حفظ وجلب البيانات الوصفية</button>
+            <div id="metadata-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- اختبار الأداء -->
+        <div class="test-section">
+            <h2>5️⃣ اختبار الأداء</h2>
+            <button onclick="testPerformance()">قياس سرعة الحفظ والجلب</button>
+            <div id="performance-result" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- الإحصائيات -->
+        <div class="test-section">
+            <h2>📊 الإحصائيات</h2>
+            <button class="success" onclick="getStats()">عرض الإحصائيات</button>
+            <div class="stats" id="stats-container" style="display:none;"></div>
+        </div>
+        
+        <!-- حذف البيانات -->
+        <div class="test-section">
+            <h2>🗑️ إدارة البيانات</h2>
+            <button class="danger" onclick="clearAllData()">حذف جميع البيانات</button>
+            <div id="clear-result" class="result" style="display:none;"></div>
+        </div>
+    </div>
+    
+    <script src="storage-manager.js"></script>
+    <script>
+        let testStorage;
+        
+        // تهيئة StorageManager
+        async function initStorage() {
+            if (!testStorage) {
+                testStorage = new StorageManager();
+                await testStorage.ensureReady();
+            }
+            return testStorage;
+        }
+        
+        // اختبار التهيئة
+        async function testInitialization() {
+            const resultDiv = document.getElementById('init-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<span class="status info">جاري الاختبار...</span>';
+            
+            try {
+                const storage = await initStorage();
+                const isReady = storage.isReady;
+                
+                resultDiv.innerHTML = `
+                    <span class="status success">✅ نجح الاختبار</span>
+                    <pre>StorageManager جاهز: ${isReady}
+قاعدة البيانات: ${storage.dbName}
+الإصدار: ${storage.dbVersion}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">❌ فشل الاختبار</span>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        // حفظ بيانات تجريبية
+        async function testSaveSampleData() {
+            await testSaveData(100);
+        }
+        
+        // حفظ بيانات كبيرة
+        async function testSaveLargeData() {
+            await testSaveData(1000);
+        }
+        
+        async function testSaveData(count) {
+            const resultDiv = document.getElementById('save-result');
+            const progressBar = document.getElementById('save-progress');
+            const progressFill = document.getElementById('save-progress-fill');
+            
+            resultDiv.style.display = 'block';
+            progressBar.style.display = 'block';
+            resultDiv.innerHTML = '<span class="status info">جاري الحفظ...</span>';
+            
+            try {
+                const storage = await initStorage();
+                const movies = [];
+                
+                for (let i = 0; i < count; i++) {
+                    movies.push({
+                        id: `test_movie_${i}`,
+                        title: `فيلم تجريبي ${i}`,
+                        category: i % 2 === 0 ? 'new_arabic' : 'old_arabic',
+                        site: 'test-site',
+                        link: `https://example.com/movie/${i}`,
+                        imageUrl: 'placeholder.svg',
+                        dateAdded: new Date().toISOString(),
+                        isFavorite: false,
+                        hidden: false
+                    });
+                }
+                
+                const startTime = performance.now();
+                
+                await storage.saveMoviesBatch(movies, (processed, total) => {
+                    const percent = Math.round((processed / total) * 100);
+                    progressFill.style.width = percent + '%';
+                    progressFill.textContent = percent + '%';
+                });
+                
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+                
+                progressFill.style.width = '100%';
+                progressFill.textContent = '100%';
+                
+                resultDiv.innerHTML = `
+                    <span class="status success">✅ تم الحفظ بنجاح</span>
+                    <pre>عدد الأفلام: ${count}
+الوقت المستغرق: ${duration} ms
+السرعة: ${(count / (duration / 1000)).toFixed(0)} فيلم/ثانية</pre>
+                `;
+                
+                setTimeout(() => {
+                    progressBar.style.display = 'none';
+                }, 2000);
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">❌ فشل الحفظ</span>
+                    <pre>${error.message}</pre>
+                `;
+                progressBar.style.display = 'none';
+            }
+        }
+        
+        // جلب جميع الأفلام
+        async function testGetAllMovies() {
+            const resultDiv = document.getElementById('get-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<span class="status info">جاري الجلب...</span>';
+            
+            try {
+                const storage = await initStorage();
+                const startTime = performance.now();
+                const movies = await storage.getAllMovies();
+                const endTime = performance.now();
+                const duration = (endTime - startTime).toFixed(2);
+                
+                resultDiv.innerHTML = `
+                    <span class="status success">✅ تم الجلب بنجاح</span>
+                    <pre>عدد الأفلام: ${movies.length}
+الوقت المستغرق: ${duration} ms
+أول فيلم: ${movies[0] ? movies[0].title : 'لا يوجد'}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">❌ فشل الجلب</span>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        // اختبار البيانات الوصفية
+        async function testMetadata() {
+            const resultDiv = document.getElementById('metadata-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<span class="status info">جاري الاختبار...</span>';
+            
+            try {
+                const storage = await initStorage();
+                
+                // حفظ
+                await storage.saveMetadata('test_key', { value: 'test_value', timestamp: Date.now() });
+                
+                // جلب
+                const data = await storage.getMetadata('test_key');
+                
+                resultDiv.innerHTML = `
+                    <span class="status success">✅ نجح الاختبار</span>
+                    <pre>البيانات المحفوظة: ${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">❌ فشل الاختبار</span>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        // اختبار الأداء
+        async function testPerformance() {
+            const resultDiv = document.getElementById('performance-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<span class="status info">جاري قياس الأداء...</span>';
+            
+            try {
+                const storage = await initStorage();
+                const results = [];
+                
+                // اختبار الحفظ
+                for (let size of [10, 100, 500]) {
+                    const movies = [];
+                    for (let i = 0; i < size; i++) {
+                        movies.push({
+                            id: `perf_test_${size}_${i}`,
+                            title: `Performance Test ${i}`,
+                            category: 'test',
+                            site: 'test',
+                            link: '#',
+                            imageUrl: 'placeholder.svg',
+                            dateAdded: new Date().toISOString(),
+                            isFavorite: false,
+                            hidden: false
+                        });
+                    }
+                    
+                    const startTime = performance.now();
+                    await storage.saveMoviesBatch(movies);
+                    const endTime = performance.now();
+                    
+                    results.push({
+                        size,
+                        saveTime: (endTime - startTime).toFixed(2),
+                        speed: (size / ((endTime - startTime) / 1000)).toFixed(0)
+                    });
+                }
+                
+                let output = 'نتائج اختبار الأداء:\n\n';
+                results.forEach(r => {
+                    output += `${r.size} فيلم: ${r.saveTime} ms (${r.speed} فيلم/ثانية)\n`;
+                });
+                
+                resultDiv.innerHTML = `
+                    <span class="status success">✅ اكتمل الاختبار</span>
+                    <pre>${output}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">❌ فشل الاختبار</span>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        // عرض الإحصائيات
+        async function getStats() {
+            const statsContainer = document.getElementById('stats-container');
+            statsContainer.style.display = 'grid';
+            
+            try {
+                const storage = await initStorage();
+                const count = await storage.getMoviesCount();
+                const hasData = await storage.hasStoredData();
+                
+                statsContainer.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-value">${count}</div>
+                        <div class="stat-label">عدد الأفلام</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${hasData ? '✅' : '❌'}</div>
+                        <div class="stat-label">يوجد بيانات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${storage.isReady ? '✅' : '❌'}</div>
+                        <div class="stat-label">الحالة</div>
+                    </div>
+                `;
+            } catch (error) {
+                statsContainer.innerHTML = `<p style="color:red;">خطأ: ${error.message}</p>`;
+            }
+        }
+        
+        // حذف جميع البيانات
+        async function clearAllData() {
+            if (!confirm('هل أنت متأكد من حذف جميع البيانات؟')) {
+                return;
+            }
+            
+            const resultDiv = document.getElementById('clear-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<span class="status info">جاري الحذف...</span>';
+            
+            try {
+                const storage = await initStorage();
+                await storage.clearAllMovies();
+                
+                resultDiv.innerHTML = `
+                    <span class="status success">✅ تم حذف جميع البيانات</span>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">❌ فشل الحذف</span>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+        
+        // تهيئة تلقائية عند تحميل الصفحة
+        window.addEventListener('load', async () => {
+            await testInitialization();
+        });
+    </script>
+</body>
+</html>
+

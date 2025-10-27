@@ -1,4 +1,5 @@
 // Global State & Initialization
+const privateCategories = ['r1', 'r2', 's1', 's2', 'x1', 'xsites', 'selected_r', 'selected_s', 'selected_x', 'thursday_night'];
 let appData = {
     movies: [],
     settings: {
@@ -8,32 +9,73 @@ let appData = {
         familyMode: false
     },
     categoryTotalCounts: {}, // To store total counts from manifest.json
-    currentSection: 'all',
+    currentSection: 'all', // Default section is all movies
     currentPage: 1,
+    cocktailMode: false, // Flag to indicate if we're in cocktail display mode
     itemsPerPage: 100,
     zoomLevel: 100,
-    accessMode: 'guest'
+    accessMode: 'guest',
+    isSearchMode: false, // Flag to indicate if we're in search mode
+    searchResults: [], // To store search results
+    currentSearchQuery: '', // To store the current search query
+    allowedSections: [], // Sections allowed to display in 'all' section
+    blockedSites: [] // Sites blocked from displaying in 'all' section
 };
 let isInitialized = false;
 let dataWorker;
+let cachedMovies = []; // To hold the full movie list from cache on startup
+let storageManagerInstance = null; // نسخة من StorageManager
+let configManagerInstance = null; // نسخة من ConfigManager
 
 // Attach primary event listeners on DOMContentLoaded
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    console.log("=== DOMContentLoaded START ===");
     console.log("DOM fully loaded. Attaching events.");
-    
-    loadDataFromLocalStorage();
-    const isFirstLoad = appData.movies.length === 0;
 
+    console.log("Step -1: Initializing ConfigManager...");
+    configManagerInstance = configManager; // استخدام النسخة العامة
+    await configManagerInstance.loadConfigFromFile();
+    console.log("Step -1 Complete: ConfigManager ready");
+
+    console.log("Step 0: Initializing StorageManager...");
+    storageManagerInstance = new StorageManager();
+    await storageManagerInstance.ensureReady();
+    console.log("Step 0 Complete: StorageManager ready");
+
+    console.log("Step 0.5: Applying config to appData...");
+    applyConfigToAppData();
+    console.log("Step 0.5 Complete: Config applied");
+
+    console.log("Step 1: Loading data from IndexedDB...");
+    const hasFreshData = await loadDataFromIndexedDB(); // تحميل من IndexedDB بدلاً من localStorage
+    console.log("Step 1 Result: hasFreshData =", hasFreshData);
+
+    console.log("Step 2: Setting up worker listener...");
     setupWorkerListener();
+    console.log("Step 2 Complete");
 
-    // Start initial data load immediately in the background if it's the first time.
-    if (isFirstLoad) {
-        console.log("First load detected. Starting initial data fetch in background.");
-        dataWorker.postMessage({ command: 'initial-load' });
+    // Always initialize the app if we have any data
+    console.log("Step 3: Calling checkAutoLogin...");
+    await checkAutoLogin();
+    console.log("Step 3 Complete: checkAutoLogin finished");
+
+    // If no IndexedDB data, fetch immediately. Otherwise, delay by 3 seconds
+    if (!hasFreshData) {
+        console.log("Step 4: No IndexedDB data - fetching immediately from source file...");
+        const hasFullSyncData = await storageManagerInstance.getMetadata('full_sync_completed') === true;
+        dataWorker.postMessage({ command: 'initial-load', payload: { hasFullSyncData } });
+        console.log("Step 4 Complete: Initial load started immediately");
+    } else {
+        console.log("Step 4: IndexedDB data exists - scheduling update check after 3 seconds...");
+        setTimeout(async () => {
+            console.log("⏰ 3 seconds passed - Starting update check from source file.");
+            const hasFullSyncData = await storageManagerInstance.getMetadata('full_sync_completed') === true;
+            dataWorker.postMessage({ command: 'initial-load', payload: { hasFullSyncData } });
+        }, 3000); // 3 seconds delay (أسرع من قبل)
+        console.log("Step 4 Complete: setTimeout scheduled");
     }
 
-    checkAutoLogin();
-    
+    console.log("Step 5: Setting up UI event listeners...");
     setupDragAndDrop();
     setupSearchSuggestions();
     setupHeaderScrollBehavior();
@@ -43,36 +85,146 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loadMoreBtn) {
         loadMoreBtn.addEventListener('click', loadMoreResults);
     }
-    
+
     const fetchDataBtn = document.querySelector('.header-actions button[title="جلب البيانات"]');
     if(fetchDataBtn) {
         fetchDataBtn.setAttribute('onclick', 'syncAllData()');
     }
+    console.log("Step 5 Complete");
+    console.log("=== DOMContentLoaded END ===");
 });
+
+// --- Config Management ---
+
+/**
+ * تطبيق الإعدادات من config.json على appData
+ */
+function applyConfigToAppData() {
+    if (!configManagerInstance || !configManagerInstance.isLoaded()) {
+        console.warn('⚠️ ConfigManager not loaded yet');
+        return;
+    }
+
+    const config = configManagerInstance.getAllConfig();
+
+    // تطبيق الإعدادات الأساسية
+    if (config.settings) {
+        appData.settings = { ...appData.settings, ...config.settings };
+    }
+
+    // تطبيق التفضيلات
+    if (config.preferences) {
+        appData.zoomLevel = config.preferences.zoomLevel || 100;
+        appData.itemsPerPage = config.preferences.itemsPerPage || 100;
+        appData.currentSection = config.preferences.defaultSection || 'all';
+        appData.cocktailMode = config.preferences.cocktailMode !== undefined ? config.preferences.cocktailMode : false;
+    }
+
+    // تطبيق الأقسام المسموحة
+    if (config.allowedSections && config.allowedSections.length > 0) {
+        appData.allowedSections = config.allowedSections;
+    }
+
+    // تطبيق المواقع المحظورة
+    if (config.blockedSites) {
+        appData.blockedSites = config.blockedSites;
+    }
+
+    console.log('✅ Config applied to appData');
+    console.log('📋 Settings:', appData.settings);
+    console.log('📋 Preferences:', { zoomLevel: appData.zoomLevel, itemsPerPage: appData.itemsPerPage });
+}
+
+/**
+ * حفظ الإعدادات الحالية في ConfigManager
+ */
+function saveCurrentConfig() {
+    if (!configManagerInstance) {
+        console.warn('⚠️ ConfigManager not initialized');
+        return false;
+    }
+
+    const config = {
+        settings: appData.settings,
+        preferences: {
+            zoomLevel: appData.zoomLevel,
+            itemsPerPage: appData.itemsPerPage,
+            defaultSection: appData.currentSection,
+            cocktailMode: appData.cocktailMode,
+            defaultSortBy: document.getElementById('sortBy')?.value || 'cocktail'
+        },
+        allowedSections: appData.allowedSections,
+        blockedSites: appData.blockedSites,
+        display: configManagerInstance.getSetting('display', {}),
+        advanced: configManagerInstance.getSetting('advanced', {})
+    };
+
+    configManagerInstance.updateAllConfig(config);
+    console.log('✅ Current config saved to ConfigManager');
+    return true;
+}
 
 // --- Core Application Flow ---
 
 async function checkAutoLogin() {
-    const savedLogin = localStorage.getItem('app_login');
-    if (savedLogin && appData.settings.loginPageEnabled) {
+    console.log("=== checkAutoLogin START ===");
+    let savedLogin = localStorage.getItem('app_login');
+    const savedFamilyMode = localStorage.getItem('app_family_mode');
+
+    console.log('checkAutoLogin - savedFamilyMode:', savedFamilyMode);
+    console.log('checkAutoLogin - appData.movies.length:', appData.movies.length);
+    console.log('checkAutoLogin - appData.settings.familyMode before:', appData.settings.familyMode);
+
+    // Check for family mode setting even if login data is not present
+    if (savedFamilyMode === 'true') {
+        appData.settings.familyMode = true;
+        // Set access mode to family if family mode is enabled
+        appData.accessMode = 'family';
+        // Update login data if needed
+        if (!savedLogin || JSON.parse(savedLogin).accessMode !== 'family') {
+            localStorage.setItem('app_login', JSON.stringify({ accessMode: 'family' }));
+            savedLogin = localStorage.getItem('app_login'); // Re-read the value
+        }
+    } else if (savedFamilyMode === 'false') {
+        appData.settings.familyMode = false;
+        appData.accessMode = 'full';
+    }
+
+    if (savedLogin) {
         try {
             const loginData = JSON.parse(savedLogin);
             appData.accessMode = loginData.accessMode;
             if (appData.accessMode === 'family') {
                 appData.settings.familyMode = true;
+            } else {
+                appData.settings.familyMode = false;
             }
+
+            console.log('✅ checkAutoLogin - Found saved login, initializing app immediately');
+            console.log('checkAutoLogin - appData.settings.familyMode after:', appData.settings.familyMode);
+
+            // User has saved login - app is already visible from early check script
+            // Just initialize the application
             await initializeApplication();
         } catch (e) {
-            console.error("Corrupted auto-login data.", e);
+            console.error("❌ Corrupted auto-login data.", e);
             localStorage.removeItem('app_login');
+            // Show login page since auto-login failed
             document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
         }
     } else if (!appData.settings.loginPageEnabled) {
+        console.log('✅ checkAutoLogin - Login page disabled, initializing app');
         appData.accessMode = 'full';
+        appData.settings.familyMode = false;
         await initializeApplication();
     } else {
+        // No saved login and login page is enabled - show login page
+        console.log('⏳ checkAutoLogin - No saved login, showing login page');
         document.getElementById('loginPage').classList.remove('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
     }
+    console.log("=== checkAutoLogin END ===");
 }
 
 async function checkPassword() {
@@ -83,11 +235,13 @@ async function checkPassword() {
         appData.accessMode = 'full';
         appData.settings.familyMode = false;
         localStorage.setItem('app_login', JSON.stringify({ accessMode: 'full' }));
+        localStorage.setItem('app_family_mode', 'false');
         loggedIn = true;
     } else if (password === appData.settings.familyPassword) {
         appData.accessMode = 'family';
         appData.settings.familyMode = true;
         localStorage.setItem('app_login', JSON.stringify({ accessMode: 'family' }));
+        localStorage.setItem('app_family_mode', 'true');
         loggedIn = true;
     }
 
@@ -99,59 +253,239 @@ async function checkPassword() {
 }
 
 async function initializeApplication() {
-    if (isInitialized) return;
-    isInitialized = true;
+    console.log("=== initializeApplication START ===");
+    console.log("appData.movies.length:", appData.movies.length);
+    isInitialized = false; // Reset initialization flag
 
     document.getElementById('loginPage').classList.add('hidden');
     document.getElementById('mainApp').classList.remove('hidden');
 
+    const switchButton = document.getElementById('modeSwitchButton');
+
+    const familyModeBtn = document.getElementById('familyModeBtn');
+
     if (appData.settings.familyMode) {
         document.body.classList.add('family-mode');
+        hidePrivateSections();
+        localStorage.setItem('app_family_mode', 'true');
+        if (JSON.parse(localStorage.getItem('app_login') || '{}').accessMode !== 'family') {
+            localStorage.setItem('app_login', JSON.stringify({ accessMode: 'family' }));
+        }
+        const titleElement = document.querySelector('.app-title');
+        if (titleElement) {
+            titleElement.style.background = 'none';
+            titleElement.style.webkitTextFillColor = 'green';
+            titleElement.style.color = 'green';
+            titleElement.textContent = '🎬 بيت الافلامV3';
+        }
+        if (switchButton) {
+            switchButton.textContent = 'تسجيل الدخول إلى الوضع الكامل';
+        }
+        if (familyModeBtn) {
+            familyModeBtn.classList.add('hidden');
+        }
     } else {
         document.body.classList.remove('family-mode');
+        showPrivateSections();
+        localStorage.setItem('app_family_mode', 'false');
+        if (JSON.parse(localStorage.getItem('app_login') || '{}').accessMode !== 'full') {
+            localStorage.setItem('app_login', JSON.stringify({ accessMode: 'full' }));
+        }
+        const titleElement = document.querySelector('.app-title');
+        if (titleElement) {
+            titleElement.style.background = 'none';
+            titleElement.style.webkitTextFillColor = 'red';
+            titleElement.style.color = 'red';
+            titleElement.textContent = '🎬 بيت الافلامV3';
+        }
+        if (switchButton) {
+            switchButton.textContent = 'تسجيل الدخول إلى الوضع العائلي';
+        }
+        if (familyModeBtn) {
+            familyModeBtn.classList.remove('hidden');
+        }
     }
-    
-    // Always populate and display whatever data is available.
-    // If worker is still fetching, the 'done' message will trigger a re-render.
-    populateSelects();
-    updateCounters();
-    displayMovies();
+
+    if (appData.movies.length > 0) {
+        console.log(`✅ Initializing app with ${appData.movies.length} movies from localStorage`);
+        console.log("Calling populateSelects()...");
+        populateSelects();
+        console.log("Calling updateCounters()...");
+        updateCounters();
+        console.log("Calling displayMovies()...");
+        displayMovies();
+        console.log("✅ All display functions completed");
+    } else {
+        console.log("⏳ No movies yet - UI initialized, waiting for Worker to fetch data...");
+        // Still populate selects and update counters even without movies
+        // This ensures the UI is ready when movies arrive
+        console.log("Calling populateSelects()...");
+        populateSelects();
+        console.log("Calling updateCounters()...");
+        updateCounters();
+        console.log("UI ready - waiting for data from Worker");
+    }
+    isInitialized = true;
+    console.log("=== initializeApplication END ===");
 }
 
 function logout() {
     localStorage.removeItem('app_login');
+    localStorage.removeItem('app_family_mode');
     location.reload();
+}
+
+function hidePrivateSections() {
+    const privateSectionsBtn = document.querySelector('.category-menu-btn[onclick*="privateSections"]');
+    const privateFavoritesBtn = document.querySelector('.category-menu-btn[onclick*="privateFavoritesSections"]');
+
+    if (privateSectionsBtn) privateSectionsBtn.style.display = 'none';
+    if (privateFavoritesBtn) privateFavoritesBtn.style.display = 'none';
+}
+
+function showPrivateSections() {
+    const privateSectionsBtn = document.querySelector('.category-menu-btn[onclick*="privateSections"]');
+    const privateFavoritesBtn = document.querySelector('.category-menu-btn[onclick*="privateFavoritesSections"]');
+
+    if (privateSectionsBtn) privateSectionsBtn.style.display = '';
+    if (privateFavoritesBtn) privateFavoritesBtn.style.display = '';
 }
 
 // --- Data Management ---
 
-function loadDataFromLocalStorage() {
+// دالة جديدة لتحميل البيانات من IndexedDB
+async function loadDataFromIndexedDB() {
     try {
-        const savedData = localStorage.getItem('app_database');
-        if (savedData) {
-            const parsed = JSON.parse(savedData);
-            appData.movies = parsed.movies_info || [];
-            appData.settings = { ...appData.settings, ...(parsed.settings || {}) };
-            appData.categoryTotalCounts = parsed.categoryTotalCounts || {};
+        console.log("=== loadDataFromIndexedDB START ===");
+
+        // التحقق من وجود بيانات في IndexedDB
+        const hasData = await storageManagerInstance.hasStoredData();
+        console.log("IndexedDB has data:", hasData);
+
+        if (hasData) {
+            // جلب جميع الأفلام
+            const movies = await storageManagerInstance.getAllMovies();
+            appData.movies = movies;
+            console.log(`✅ Loaded ${appData.movies.length} movies from IndexedDB`);
+
+            // جلب الإعدادات من localStorage (صغيرة الحجم)
+            const savedSettings = storageManagerInstance.getSettings();
+            if (savedSettings) {
+                appData.settings = { ...appData.settings, ...savedSettings };
+            }
+
+            // جلب البيانات الوصفية
+            const categoryTotalCounts = await storageManagerInstance.getMetadata('categoryTotalCounts');
+            if (categoryTotalCounts) {
+                appData.categoryTotalCounts = categoryTotalCounts;
+            }
+
+            // Load allowed sections
+            const allowedSections = await storageManagerInstance.getMetadata('allowedSections');
+            if (allowedSections) {
+                appData.allowedSections = allowedSections;
+            } else {
+                appData.allowedSections = getAllAvailableSections();
+            }
+
+            // Load blocked sites
+            const blockedSites = await storageManagerInstance.getMetadata('blockedSites');
+            if (blockedSites) {
+                appData.blockedSites = blockedSites;
+            } else {
+                appData.blockedSites = [];
+            }
+
+            // Check if full sync has been completed
+            const fullSyncCompleted = await storageManagerInstance.getMetadata('full_sync_completed');
+            const fullSyncDate = await storageManagerInstance.getMetadata('full_sync_date');
+
+            console.log(`Family mode is: ${appData.settings.familyMode}`);
+            console.log(`Full sync completed: ${fullSyncCompleted}, Date: ${fullSyncDate}`);
+            console.log(`Allowed sections: ${appData.allowedSections.join(', ')}`);
+
+            appData.hasFullSyncData = fullSyncCompleted === true;
+
+            console.log("=== loadDataFromIndexedDB END (SUCCESS) ===");
+            return true;
         }
-        console.log(`Loaded ${appData.movies.length} movies from localStorage.`);
+
+        console.log("❌ No data in IndexedDB");
+        console.log("=== loadDataFromIndexedDB END (NO DATA) ===");
+        return false;
     } catch (error) {
-        console.error('Error loading data from localStorage:', error);
-        localStorage.removeItem('app_database');
+        console.error('Error loading data from IndexedDB:', error);
+        console.log("=== loadDataFromIndexedDB END (ERROR) ===");
+        return false;
     }
 }
 
-function saveData() {
+// الاحتفاظ بالدالة القديمة للتوافق مع الكود القديم
+function loadDataFromLocalStorage() {
+    console.log("⚠️ loadDataFromLocalStorage is deprecated. Use loadDataFromIndexedDB instead.");
+    return false;
+}
+
+// دالة محسّنة لحفظ البيانات في IndexedDB (غير متزامنة)
+async function saveData() {
     try {
-        const dataToSave = {
-            movies_info: appData.movies,
-            settings: appData.settings,
-            categoryTotalCounts: appData.categoryTotalCounts,
-            lastSaved: new Date().toISOString()
-        };
-        localStorage.setItem('app_database', JSON.stringify(dataToSave));
+        console.log(`🔄 Starting to save ${appData.movies.length} movies to IndexedDB...`);
+
+        // حفظ الأفلام في IndexedDB بشكل دفعي (أسرع)
+        await storageManagerInstance.saveMoviesBatch(appData.movies, (processed, total) => {
+            if (processed % 500 === 0) {
+                console.log(`💾 Saved ${processed}/${total} movies...`);
+            }
+        });
+
+        // حفظ الإعدادات في localStorage (صغيرة الحجم)
+        storageManagerInstance.saveSettings(appData.settings);
+
+        // حفظ الإعدادات في ConfigManager أيضاً
+        if (configManagerInstance) {
+            saveCurrentConfig();
+        }
+
+        // حفظ البيانات الوصفية في IndexedDB
+        await storageManagerInstance.saveMetadata('categoryTotalCounts', appData.categoryTotalCounts);
+        await storageManagerInstance.saveMetadata('lastSaved', new Date().toISOString());
+
+        // Save allowed sections
+        if (appData.allowedSections && appData.allowedSections.length > 0) {
+            await storageManagerInstance.saveMetadata('allowedSections', appData.allowedSections);
+        }
+
+        // Save blocked sites
+        if (appData.blockedSites && appData.blockedSites.length > 0) {
+            await storageManagerInstance.saveMetadata('blockedSites', appData.blockedSites);
+        }
+
+        console.log(`✅ Data saved successfully: ${appData.movies.length} movies`);
+        console.log(`saveData - familyMode being saved:`, appData.settings.familyMode);
+        console.log(`saveData - allowedSections being saved:`, appData.allowedSections);
+        console.log(`saveData - blockedSites being saved:`, appData.blockedSites);
+
+        // Log if full sync data is being saved
+        const isFullSyncCompleted = await storageManagerInstance.getMetadata('full_sync_completed') === true;
+        if (isFullSyncCompleted) {
+            console.log('Full sync data is being persisted in IndexedDB');
+        }
     } catch (error) {
-        console.error('Error saving data:', error);
+        console.error('❌ Error saving data to IndexedDB:', error);
+        // محاولة الحفظ في localStorage كخطة احتياطية
+        try {
+            console.log('⚠️ Attempting fallback to localStorage...');
+            const dataToSave = {
+                movies_info: appData.movies.slice(0, 1000), // حفظ أول 1000 فيلم فقط
+                settings: appData.settings,
+                categoryTotalCounts: appData.categoryTotalCounts,
+                lastSaved: new Date().toISOString()
+            };
+            localStorage.setItem('app_database_backup', JSON.stringify(dataToSave));
+            console.log('✅ Fallback save to localStorage successful (limited to 1000 movies)');
+        } catch (fallbackError) {
+            console.error('❌ Fallback save also failed:', fallbackError);
+        }
     }
 }
 
@@ -161,44 +495,158 @@ function setupWorkerListener() {
     const progressFill = document.getElementById('loadingProgressFill');
     const progressText = document.getElementById('loadingProgressText');
 
+    // Numeric Progress Counter Elements
+    const numericCounter = document.getElementById('numericProgressCounter');
+    const counterPercentage = document.getElementById('counterPercentage');
+    const counterText = document.getElementById('counterText');
+    const counterDetails = document.getElementById('counterDetails');
+    const counterRingProgress = document.getElementById('counterRingProgress');
+    const circumference = 2 * Math.PI * 85; // 534.07
+
+    let lastDataWasInitial = false;
+    let isFullSyncInProgress = false;
+
     dataWorker.onmessage = function(e) {
         const { type, payload } = e.data;
         switch (type) {
+            case 'fullSyncStart':
+                console.log('WORKER EVENT: Full sync started');
+                isFullSyncInProgress = true;
+                break;
+            case 'fullSyncComplete':
+                console.log('WORKER EVENT: Full sync completed');
+                isFullSyncInProgress = false;
+                // Mark that full sync has been completed in IndexedDB
+                (async () => {
+                    await storageManagerInstance.saveMetadata('full_sync_completed', true);
+                    await storageManagerInstance.saveMetadata('full_sync_date', new Date().toISOString());
+                    console.log('✅ Full sync completion flag saved to IndexedDB');
+                })();
+                break;
             case 'manifest':
+            case 'save-manifest':
                 console.log('WORKER EVENT: Received manifest', payload);
                 appData.categoryTotalCounts = payload;
+                // حفظ manifest في IndexedDB
+                (async () => {
+                    await storageManagerInstance.saveMetadata('categoryTotalCounts', payload);
+                })();
                 updateCounters();
                 break;
             case 'data':
                 console.log(`WORKER EVENT: Received data payload with ${payload.movies.length} movies. isInitial: ${payload.isInitial}`);
-                parseAndAddMovies(payload.movies, payload.isInitial);
+                console.log(`WORKER EVENT: hasFullSyncData: ${payload.hasFullSyncData}`);
+                console.log(`WORKER EVENT: appData.movies.length before: ${appData.movies.length}`);
+
+                // عرض معلومات الدفعة إذا كانت موجودة
+                if (payload.chunkInfo) {
+                    const { current, total, moviesInChunk, totalMovies } = payload.chunkInfo;
+                    console.log(`📦 CHUNK INFO: Batch ${current}/${total} - ${moviesInChunk} movies (Total: ${totalMovies})`);
+                }
+
+                lastDataWasInitial = payload.isInitial;
+
+                // If this is initial load and we already have data from localStorage, skip it
+                if (payload.isInitial && appData.movies.length > 0 && !payload.chunkInfo) {
+                    console.log('✅ WORKER EVENT: Initial load received but we already have data from localStorage - SKIPPING to preserve favorites');
+                    // Don't add the initial data - we already have the saved data with favorites
+                } else if (payload.isInitial && payload.hasFullSyncData && appData.hasFullSyncData && !payload.chunkInfo) {
+                    console.log('WORKER EVENT: Merging initial load with existing full sync data');
+                    // Parse and merge, avoiding duplicates
+                    parseAndAddMovies(payload.movies, payload.isInitial);
+                } else {
+                    console.log('WORKER EVENT: Adding movies from payload');
+                    parseAndAddMovies(payload.movies, payload.isInitial);
+
+                    // تحديث العرض بعد كل دفعة
+                    if (payload.chunkInfo) {
+                        updateCounters();
+                        displayMovies();
+                        console.log(`✅ UI updated after chunk ${payload.chunkInfo.current}/${payload.chunkInfo.total}`);
+                    }
+                }
+                console.log(`WORKER EVENT: appData.movies.length after: ${appData.movies.length}`);
                 break;
             case 'settings':
                 console.log('WORKER EVENT: Received settings', payload);
+                // Preserve familyMode from localStorage
+                const currentFamilyMode = appData.settings.familyMode;
+                const savedFamilyMode = localStorage.getItem('app_family_mode');
                 appData.settings = { ...appData.settings, ...payload };
+                // Restore familyMode from localStorage if it exists
+                if (savedFamilyMode === 'true') {
+                    appData.settings.familyMode = true;
+                } else if (savedFamilyMode === 'false') {
+                    appData.settings.familyMode = false;
+                } else {
+                    appData.settings.familyMode = currentFamilyMode;
+                }
+                console.log('WORKER EVENT: familyMode after settings update:', appData.settings.familyMode);
                 break;
             case 'progress':
+                // Update top progress bar
                 loadingIndicator.classList.remove('hidden');
                 progressFill.style.width = `${payload.progress}%`;
                 progressText.textContent = payload.text;
+
+                // Update numeric counter
+                numericCounter.classList.remove('hidden');
+                const progress = payload.progress || 0;
+                const offset = circumference - (progress / 100) * circumference;
+
+                counterPercentage.textContent = `${Math.round(progress)}%`;
+                counterRingProgress.style.strokeDashoffset = offset;
+                counterText.textContent = payload.text || 'جاري التحميل...';
+
+                // Add details if available (chunk info)
+                if (payload.chunkInfo) {
+                    const { current, total } = payload.chunkInfo;
+                    counterDetails.textContent = `الدفعة ${current} من ${total}`;
+                } else {
+                    counterDetails.textContent = '';
+                }
                 break;
             case 'done':
                 console.log('WORKER EVENT: Done.');
-                if(isInitialized) {
-                    console.log('App is initialized, re-rendering view.');
+                console.log('WORKER EVENT: familyMode at done:', appData.settings.familyMode);
+                console.log('WORKER EVENT: isInitialized:', isInitialized);
+                console.log('WORKER EVENT: appData.movies.length:', appData.movies.length);
+
+                // Always re-render if we have movies, regardless of initialization state
+                if (appData.movies.length > 0) {
+                    console.log('✅ WORKER EVENT: Movies loaded, re-rendering view.');
+                    console.log('WORKER EVENT: familyMode before re-render:', appData.settings.familyMode);
                     populateSelects();
                     updateCounters();
                     displayMovies();
-                    updateLoadMoreButton(); // Update the load more button state
+                    updateLoadMoreButton();
+                } else if (isInitialized) {
+                    console.log('App is initialized but no movies yet.');
                 }
+
+                if (lastDataWasInitial) {
+                    console.log("Initial load completed, data already merged with localStorage data.");
+                    lastDataWasInitial = false; // Reset flag
+                }
+
                 saveData();
-                setTimeout(() => loadingIndicator.classList.add('hidden'), 1500);
+
+                // Hide both progress indicators
+                setTimeout(() => {
+                    loadingIndicator.classList.add('hidden');
+                    numericCounter.classList.add('hidden');
+                }, 1500);
                 break;
             case 'error':
                 console.error('Error from worker:', payload);
                 progressText.textContent = `فشل: ${payload}`;
+                counterText.textContent = `فشل: ${payload}`;
+                counterPercentage.textContent = '❌';
                 alert(`حدث خطأ فادح أثناء تحميل البيانات: ${payload}`);
-                setTimeout(() => loadingIndicator.classList.add('hidden'), 3000);
+                setTimeout(() => {
+                    loadingIndicator.classList.add('hidden');
+                    numericCounter.classList.add('hidden');
+                }, 3000);
                 break;
         }
     };
@@ -207,17 +655,43 @@ function setupWorkerListener() {
 
 function syncAllData() {
     if (confirm('هل تريد مزامنة جميع البيانات من الملفات المصدر؟')) {
+        console.log('Starting full sync...');
         dataWorker.postMessage({ command: 'full-sync' });
     }
 }
 
 function parseAndAddMovies(movies, isInitial = false) {
     console.log(`Parsing ${movies.length} movies. isInitial: ${isInitial}`);
-    if (isInitial) {
-        appData.movies = [];
-    }
-    const existingLinks = new Set(appData.movies.map(m => m.link));
+
+    const normalizeTitle = (title) => {
+        return title.toLowerCase()
+            .replace(/[^\w\s؀-ۿ]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    };
+
+    const existingMoviesMap = new Map();
+
+    appData.movies.forEach(movie => {
+        const normalizedTitle = normalizeTitle(movie.title);
+        if (!existingMoviesMap.has(normalizedTitle)) {
+            existingMoviesMap.set(normalizedTitle, {
+                category: new Map(),
+                movies: []
+            });
+        }
+
+        const categoryMap = existingMoviesMap.get(normalizedTitle).category;
+        if (!categoryMap.has(movie.category)) {
+            categoryMap.set(movie.category, new Set());
+        }
+        categoryMap.get(movie.category).add(movie.site);
+        existingMoviesMap.get(normalizedTitle).movies.push(movie);
+    });
+
     let newMoviesAdded = 0;
+    let updatedMovies = 0;
+
     movies.forEach(movie => {
         const movieData = {
             id: movie.id || movie.movies_id || `movie_${Date.now()}_${Math.random()}`.replace('.',''),
@@ -230,14 +704,45 @@ function parseAndAddMovies(movies, isInitial = false) {
             dateAdded: movie.dateAdded || movie.addedDate || new Date().toISOString(),
             isFavorite: movie.isFavorite || false
         };
+
+        const normalizedTitle = normalizeTitle(movieData.title);
         const allowDuplicate = sectionsAllowingDuplicates.includes(movieData.category);
-        if (!existingLinks.has(movieData.link) || allowDuplicate) {
+
+        if (existingMoviesMap.has(normalizedTitle)) {
+            const movieInfo = existingMoviesMap.get(normalizedTitle);
+            const categoryMap = movieInfo.category;
+
+            if (categoryMap.has(movieData.category)) {
+                const sitesInCategory = categoryMap.get(movieData.category);
+
+                if (sitesInCategory.has(movieData.site) && !allowDuplicate) {
+                    return;
+                }
+
+                if (!sitesInCategory.has(movieData.site)) {
+                    appData.movies.push(movieData);
+                    sitesInCategory.add(movieData.site);
+                    newMoviesAdded++;
+                    return;
+                }
+            } else {
+                categoryMap.set(movieData.category, new Set([movieData.site]));
+                appData.movies.push(movieData);
+                newMoviesAdded++;
+                return;
+            }
+        } else {
+            existingMoviesMap.set(normalizedTitle, {
+                category: new Map(),
+                movies: []
+            });
+            existingMoviesMap.get(normalizedTitle).category.set(movieData.category, new Set([movieData.site]));
             appData.movies.push(movieData);
-            existingLinks.add(movieData.link);
             newMoviesAdded++;
         }
     });
-    console.log(`Finished parsing. Added ${newMoviesAdded} new movies. Total movies now: ${appData.movies.length}`);
+
+    console.log(`Finished parsing. Added ${newMoviesAdded} new movies, updated ${updatedMovies} movies. Total movies now: ${appData.movies.length}`);
 }
 
 async function exportToMultipleFiles() {
@@ -336,36 +841,338 @@ function quickAddMovie() {
     alert('تم إضافة الفيلم بنجاح');
 }
 
+function searchInternal() {
+    const query = document.getElementById('searchInput').value.trim();
+    if (!query) {
+        alert('الرجاء إدخال كلمة البحث');
+        return;
+    }
+
+    console.log(`🔍 Searching for: "${query}"`);
+
+    // البحث عن الأفلام التي تحتوي على جزء من الاسم
+    const searchResults = appData.movies.filter(movie => {
+        // تجاهل الأفلام المخفية والخاصة إذا كان في وضع عائلي
+        if (appData.settings.familyMode && privateCategories.includes(movie.category)) return false;
+        if (movie.hidden) return false;
+
+        // البحث في العنوان (جزء من الاسم)
+        return movie.title.toLowerCase().includes(query.toLowerCase());
+    });
+
+    console.log(`✅ Found ${searchResults.length} movies matching "${query}"`);
+
+    if (searchResults.length === 0) {
+        alert(`لم يتم العثور على أفلام تطابق "${query}"`);
+        return;
+    }
+
+    // تخزين نتائج البحث مؤقتاً
+    appData.searchResults = searchResults;
+    appData.currentSearchQuery = query; // تخزين الاستعلام
+    appData.isSearchMode = true;
+    appData.currentPage = 1;
+
+    // عرض النتائج
+    displaySearchResults();
+
+    // التمرير التلقائي إلى نتائج البحث
+    setTimeout(() => {
+        const moviesContainer = document.getElementById('moviesContainer');
+        const header = document.querySelector('.app-header');
+        if (moviesContainer && header) {
+            const headerHeight = header.offsetHeight;
+            const containerTop = moviesContainer.getBoundingClientRect().top + window.pageYOffset;
+
+            window.scrollTo({
+                top: containerTop - headerHeight,
+                behavior: 'smooth'
+            });
+        }
+    }, 100);
+}
+
+function displaySearchResults() {
+    const container = document.getElementById('moviesContainer');
+    container.innerHTML = '';
+
+    const results = appData.searchResults || [];
+    const itemsPerPage = appData.itemsPerPage;
+    const startIndex = (appData.currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const moviesToShow = results.slice(startIndex, endIndex);
+
+    if (moviesToShow.length === 0) {
+        container.innerHTML = '<p style="text-align: center; padding: 2rem; color: hsl(var(--text-secondary));">لا توجد نتائج</p>';
+        updatePagination(results.length);
+        return;
+    }
+
+    // عرض عنوان البحث
+    const searchTitle = document.getElementById('sectionTitle');
+    if (searchTitle) {
+        searchTitle.textContent = `🔍 نتائج البحث: "${appData.currentSearchQuery}" (${results.length} نتيجة)`;
+    }
+
+    // عرض الأفلام
+    moviesToShow.forEach((movie, index) => {
+        const movieCard = createMovieCard(movie, startIndex + index + 1);
+        container.appendChild(movieCard);
+    });
+
+    // تحديث الترقيم
+    updatePagination(results.length);
+}
+
+
+
+function showCopyNotification(text) {
+    // إنشاء عنصر التنبيه
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #4CAF50, #45a049);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        font-size: 14px;
+        font-weight: bold;
+        animation: slideIn 0.3s ease-out;
+        max-width: 300px;
+        word-wrap: break-word;
+    `;
+    notification.textContent = `✅ تم نسخ: "${text.substring(0, 30)}${text.length > 30 ? '...' : ''}"`;
+
+    // إضافة أنيميشن
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    `;
+    if (!document.querySelector('style[data-copy-animation]')) {
+        style.setAttribute('data-copy-animation', 'true');
+        document.head.appendChild(style);
+    }
+
+    document.body.appendChild(notification);
+
+    // إزالة التنبيه بعد 2 ثانية
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 2000);
+}
+
+function showSuccessNotification(message) {
+    // إنشاء عنصر التنبيه
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #4CAF50, #45a049);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 10000;
+        font-size: 16px;
+        font-weight: bold;
+        animation: slideIn 0.3s ease-out;
+        max-width: 350px;
+        word-wrap: break-word;
+    `;
+    notification.textContent = message;
+
+    // إضافة أنيميشن (إذا لم يكن موجوداً)
+    if (!document.querySelector('style[data-copy-animation]')) {
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        style.setAttribute('data-copy-animation', 'true');
+        document.head.appendChild(style);
+    }
+
+    document.body.appendChild(notification);
+
+    // إزالة التنبيه بعد 2.5 ثانية
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 2500);
+}
+
 function searchGoogle() {
     const query = document.getElementById('searchInput').value.trim();
-    if (query) window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+    if (query) {
+        const searchQuery = `مشاهدة فيلم ${query}`;
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`, '_blank');
+    }
 }
 
 function searchYandex() {
     const query = document.getElementById('searchInput').value.trim();
-    if (query) window.open(`https://yandex.com/search/?text=${encodeURIComponent(query)}`, '_blank');
+    if (query) {
+        const searchQuery = `مشاهدة فيلم ${query}`;
+        window.open(`https://yandex.com/search/?text=${encodeURIComponent(searchQuery)}`, '_blank');
+    }
 }
 
 function setupSearchSuggestions() { /* Placeholder */ }
 
 function displayMovies() {
     const container = document.getElementById('moviesContainer');
-    let moviesToShow = appData.movies.filter(movie => {
-        if (appData.settings.familyMode && (movie.category.startsWith('r') || movie.category.startsWith('s') || movie.category.startsWith('x'))) return false;
-        if (movie.hidden) return false;
-        if (appData.currentSection === 'all') return true;
-        return movie.category === appData.currentSection;
-    });
-    console.log(`Displaying movies. Current section: ${appData.currentSection}. Total movies to show in section: ${moviesToShow.length}`);
-    container.innerHTML = '';
-    const sortBy = document.getElementById('sortBy').value;
-    const siteSort = document.getElementById('siteSort').value;
-    if (sortBy === 'site' && siteSort) {
-        moviesToShow = moviesToShow.filter(movie => movie.site === siteSort);
+    let moviesToShow = [];
+
+    // أقسام المفضلات التي لا يجب عرضها في قسم "جميع الأفلام"
+    const favoriteCategories = ['selected1', 'selected2', 'favorites1', 'favorites2', 'selected_r', 'selected_s', 'selected_x', 'thursday_night'];
+
+    console.log('displayMovies - familyMode:', appData.settings.familyMode);
+    console.log('displayMovies - currentSection:', appData.currentSection);
+    console.log('displayMovies - cocktailMode:', appData.cocktailMode);
+
+    if (appData.currentSection === 'all' && appData.cocktailMode) {
+        console.log("Displaying movies in cocktail mode");
+        let allCategories = [...new Set(appData.movies.map(m => m.category))];
+        let categories;
+        if (appData.settings.familyMode) {
+            console.log("Family mode is ON - filtering private categories");
+            categories = allCategories.filter(cat => !privateCategories.includes(cat));
+            console.log("Categories after filtering:", categories);
+        } else {
+            console.log("Family mode is OFF - showing all categories");
+            categories = allCategories;
+        }
+
+        // استبعاد أقسام المفضلات من قسم "all"
+        console.log("Filtering out favorite categories from 'all' section");
+        categories = categories.filter(cat => !favoriteCategories.includes(cat));
+
+        // Apply allowedSections filter if set
+        if (appData.allowedSections && appData.allowedSections.length > 0) {
+            console.log("Applying allowedSections filter:", appData.allowedSections);
+            categories = categories.filter(cat => appData.allowedSections.includes(cat));
+        }
+
+        const categoryMovies = new Map();
+        appData.movies.forEach(movie => {
+            if (movie.hidden || (appData.settings.familyMode && privateCategories.includes(movie.category)) || movie.hideFromAll) {
+                return;
+            }
+            // Check if movie's site is blocked
+            if (appData.blockedSites && appData.blockedSites.includes(movie.site)) {
+                return;
+            }
+            if (categories.includes(movie.category)) {
+                if (!categoryMovies.has(movie.category)) {
+                    categoryMovies.set(movie.category, []);
+                }
+                categoryMovies.get(movie.category).push(movie);
+            }
+        });
+
+        categoryMovies.forEach(movies => {
+            movies.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+        });
+
+        let allMoviesExhausted = false;
+        let movieIndex = 0;
+        while (!allMoviesExhausted) {
+            allMoviesExhausted = true;
+            categories.forEach(category => {
+                const movies = categoryMovies.get(category);
+                if (movies && movieIndex < movies.length) {
+                    moviesToShow.push(movies[movieIndex]);
+                    allMoviesExhausted = false;
+                }
+            });
+            movieIndex++;
+        }
+        console.log(`Created cocktail with ${moviesToShow.length} movies from ${categories.length} categories`);
+    } else {
+        moviesToShow = appData.movies.filter(movie => {
+            if (appData.settings.familyMode && privateCategories.includes(movie.category)) return false;
+            if (movie.hidden) return false;
+            if (appData.currentSection === 'all') {
+                // استبعاد أقسام المفضلات من قسم "all"
+                if (favoriteCategories.includes(movie.category)) return false;
+                // Check if movie is hidden from 'all' section
+                if (movie.hideFromAll) return false;
+                // Check if movie's site is blocked
+                if (appData.blockedSites && appData.blockedSites.includes(movie.site)) return false;
+                // Check if this section is allowed to be displayed in 'all' section
+                if (appData.allowedSections && appData.allowedSections.length > 0) {
+                    return appData.allowedSections.includes(movie.category);
+                }
+                return true;
+            }
+            return movie.category === appData.currentSection;
+        });
     }
-    moviesToShow = sortMovies(moviesToShow, sortBy);
+
+    console.log(`Displaying movies. Current section: ${appData.currentSection}. Total movies to show: ${moviesToShow.length}`);
+    container.innerHTML = '';
+
+    if (appData.movies.length > 0 && !document.querySelector('.section-btn.active')) {
+        appData.cocktailMode = true;
+        showSection('all');
+        return;
+    }
+
+    if (!appData.cocktailMode) {
+        const sortBy = document.getElementById('sortBy').value;
+        const siteSort = document.getElementById('siteSort').value;
+        if (sortBy === 'site' && siteSort) {
+            moviesToShow = moviesToShow.filter(movie => movie.site === siteSort);
+        }
+        moviesToShow = sortMovies(moviesToShow, sortBy);
+    }
+
     const startIndex = (appData.currentPage - 1) * appData.itemsPerPage;
     const paginatedMovies = moviesToShow.slice(startIndex, startIndex + appData.itemsPerPage);
+
     paginatedMovies.forEach((movie, index) => {
         container.appendChild(createMovieCard(movie, startIndex + index + 1));
     });
@@ -376,10 +1183,18 @@ function displayMovies() {
 function createMovieCard(movie, index) {
     const card = document.createElement('div');
     card.className = 'movie-card';
+
+    // تحديد ما إذا كان القسم الحالي هو S1 أو S2
+    const isS1orS2 = appData.currentSection === 's1' || appData.currentSection === 's2';
+
+    // زر الإخفاء السريع (فقط في أقسام S1 و S2)
+    const hideButton = isS1orS2 ? `<button class="btn-hide-quick ${movie.hideFromAll ? 'active' : ''}" onclick="toggleHideFromAll('${movie.id}', event)" title="${movie.hideFromAll ? 'إظهار في جميع الأفلام' : 'إخفاء من جميع الأفلام'}">${movie.hideFromAll ? '🚫' : '👁️'}</button>` : '';
+
     card.innerHTML = `
         <div class="movie-poster-container">
             <img src="${movie.imageUrl}" alt="${movie.title}" class="movie-poster" onerror="this.onerror=null;this.src='public/placeholder.svg';">
             <span class="movie-index">${index}</span>
+            ${hideButton}
             <div class="movie-title-overlay">
                 <h3 class="movie-title" title="${movie.title}">${movie.title}</h3>
             </div>
@@ -395,10 +1210,18 @@ function createMovieCard(movie, index) {
     card.querySelector('.movie-title').addEventListener('mouseup', e => {
         e.stopPropagation();
         const selectedText = window.getSelection().toString().trim();
-        if (selectedText) navigator.clipboard.writeText(selectedText).catch(err => console.error('فشل النسخ:', err));
+        if (selectedText) {
+            navigator.clipboard.writeText(selectedText)
+                .then(() => {
+                    console.log(`✅ تم نسخ: "${selectedText}"`);
+                    // إظهار تنبيه بصري
+                    showCopyNotification(selectedText);
+                })
+                .catch(err => console.error('فشل النسخ:', err));
+        }
     });
     card.addEventListener('click', e => {
-        if (!e.target.closest('.movie-actions') && !e.target.closest('.movie-title')) {
+        if (!e.target.closest('.movie-actions') && !e.target.closest('.movie-title') && !e.target.closest('.btn-hide-quick')) {
             window.open(movie.link, '_blank');
         }
     });
@@ -420,12 +1243,27 @@ function sortMovies(movies, sortBy) {
 function handleSortChange() {
     const sortBy = document.getElementById('sortBy').value;
     const siteSortContainer = document.getElementById('siteSortContainer');
+
+    if (sortBy === 'cocktail') {
+        appData.cocktailMode = true;
+        siteSortContainer.classList.add('hidden');
+        if (appData.currentSection !== 'all') {
+            showSection('all');
+        } else {
+            displayMovies();
+        }
+        return;
+    } else {
+        appData.cocktailMode = false;
+    }
+
     if (sortBy === 'site') {
         populateSiteSort();
         siteSortContainer.classList.remove('hidden');
     } else {
         siteSortContainer.classList.add('hidden');
     }
+
     appData.currentPage = 1;
     displayMovies();
 }
@@ -433,7 +1271,7 @@ function handleSortChange() {
 function populateSiteSort() {
     const siteSortSelect = document.getElementById('siteSort');
     const moviesInCurrentSection = appData.movies.filter(movie => {
-        if (appData.settings.familyMode && (movie.category.startsWith('r') || movie.category.startsWith('s') || movie.category.startsWith('x'))) return false;
+        if (appData.settings.familyMode && privateCategories.includes(movie.category)) return false;
         if (movie.hidden) return false;
         if (appData.currentSection === 'all') return true;
         return movie.category === appData.currentSection;
@@ -451,7 +1289,15 @@ function populateSiteSort() {
 function showSection(section, event) {
     appData.currentSection = section;
     appData.currentPage = 1;
+    appData.isSearchMode = false; // إعادة تعيين وضع البحث
+    appData.searchResults = []; // مسح نتائج البحث
     document.querySelectorAll('.section-btn, .category-menu-btn').forEach(btn => btn.classList.remove('active'));
+
+    if (section !== 'all') {
+        appData.cocktailMode = false;
+        document.getElementById('sortBy').value = 'date_desc';
+    }
+
     if (event) {
         const clickedButton = event.target.closest('.section-btn, .category-menu-btn');
         if (clickedButton) {
@@ -464,7 +1310,30 @@ function showSection(section, event) {
                 sectionTitleEl.textContent = buttonClone.textContent.trim();
             }
         }
+    } else {
+        const sectionButton = document.querySelector(`.section-btn[onclick*="'${section}'"]`);
+        if (sectionButton) {
+            sectionButton.classList.add('active');
+            const sectionTitleEl = document.getElementById('sectionTitle');
+            if (sectionTitleEl) {
+                const buttonClone = sectionButton.cloneNode(true);
+                const counterSpan = buttonClone.querySelector('.counter');
+                if (counterSpan) counterSpan.remove();
+                sectionTitleEl.textContent = buttonClone.textContent.trim();
+            }
+        }
+
+        if (section === 'old_arabic' || section === 'new_arabic' || section === 'series' ||
+            section === 'foreign1' || section === 'foreign2' || section === 'foreign3') {
+            document.getElementById('generalSections').classList.remove('hidden');
+        }
+
+        if (section === 'all') {
+            appData.cocktailMode = true;
+            document.getElementById('sortBy').value = 'cocktail';
+        }
     }
+
     document.querySelectorAll('.sections-dropdown').forEach(dd => dd.classList.add('hidden'));
     displayMovies();
     const moviesContainer = document.getElementById('moviesContainer');
@@ -476,33 +1345,85 @@ function updateCounters() {
     const familyMode = appData.settings.familyMode;
     const currentCounts = {};
     const allCategories = new Set(Object.keys(appData.categoryTotalCounts).concat(appData.movies.map(m => m.category)));
+
+    // أقسام المفضلات التي لا يجب احتسابها في قسم "جميع الأفلام"
+    const favoriteCategories = ['selected1', 'selected2', 'favorites1', 'favorites2', 'selected_r', 'selected_s', 'selected_x', 'thursday_night'];
+
     allCategories.forEach(section => {
         currentCounts[section] = allMovies.filter(m => m.category === section).length;
     });
-    currentCounts['all'] = allMovies.filter(m => !(familyMode && (m.category.startsWith('r') || m.category.startsWith('s') || m.category.startsWith('x')))).length;
 
-    // Calculate total count for all sections
-    let totalAllCount = 0;
-    for (const section in appData.categoryTotalCounts) {
-        if (section !== 'all' && !(familyMode && (section.startsWith('r') || section.startsWith('s') || section.startsWith('x')))) {
-            totalAllCount += appData.categoryTotalCounts[section] || 0;
+    // احتساب قسم "all" مع استبعاد أقسام المفضلات
+    currentCounts['all'] = allMovies.filter(m => {
+        // استبعاد الأقسام الخاصة في الوضع العائلي
+        if (familyMode && privateCategories.includes(m.category)) return false;
+        // استبعاد أقسام المفضلات (لأنها نسخ من الأفلام الأصلية)
+        if (favoriteCategories.includes(m.category)) return false;
+        return true;
+    }).length;
+
+    for (const section in currentCounts) {
+        if (section !== 'all') {
+            appData.categoryTotalCounts[section] = currentCounts[section];
         }
     }
 
     for (const section in currentCounts) {
         const counter = document.getElementById(`counter-${section}`);
         if (counter) {
-            let total, percentage;
-            // Only show the current count
             counter.textContent = `${currentCounts[section]}`;
         }
     }
+}
+
+function toggleHideFromAll(movieId, event) {
+    event.stopPropagation();
+    const movie = appData.movies.find(m => m.id === movieId);
+    if (!movie) return;
+
+    // تبديل حالة الإخفاء
+    movie.hideFromAll = !movie.hideFromAll;
+
+    // تحديث الزر فوراً (استجابة بصرية فورية)
+    const hideBtn = event.target;
+    if (hideBtn) {
+        if (movie.hideFromAll) {
+            hideBtn.classList.add('active');
+            hideBtn.textContent = '🚫';
+            hideBtn.title = 'إظهار في جميع الأفلام';
+        } else {
+            hideBtn.classList.remove('active');
+            hideBtn.textContent = '👁️';
+            hideBtn.title = 'إخفاء من جميع الأفلام';
+        }
+    }
+
+    // حفظ البيانات في الخلفية فوراً (non-blocking - بدون رسالة لتجنب أي تأخير)
+    setTimeout(() => {
+        saveData().catch(err => console.error('Error saving data:', err));
+    }, 50);
 }
 
 function toggleFavorite(movieId, event) {
     event.stopPropagation();
     const movie = appData.movies.find(m => m.id === movieId);
     if (!movie) return;
+
+    // Define favorite/selected categories
+    const favoriteCategories = ['selected1', 'selected2', 'favorites1', 'favorites2', 'selected_r', 'selected_s', 'selected_x', 'thursday_night'];
+
+    // If the movie is in a favorite/selected category, remove it from that category
+    if (favoriteCategories.includes(movie.category)) {
+        console.log(`Removing movie from favorite category: ${movie.category}`);
+        appData.movies = appData.movies.filter(m => m.id !== movieId);
+        saveData();
+        updateCounters();
+        displayMovies();
+        alert('تم إزالة الفيلم من المفضلة');
+        return;
+    }
+
+    // Otherwise, show dialog to add to a favorite category
     const generalMainSections = ['old_arabic', 'new_arabic', 'series', 'foreign1', 'foreign2', 'foreign3', 'franchises', 'indian', 'asian', 'horror', 'stars', 'various'];
     const r_sections = ['r1', 'r2'];
     const s_sections = ['s1', 's2'];
@@ -536,14 +1457,35 @@ function toggleFavorite(movieId, event) {
     dialog.querySelectorAll('.subsection-btn').forEach(btn => {
         btn.onclick = () => {
             const targetCategory = btn.dataset.value;
+            const categoryLabel = btn.textContent;
+
+            // 1. إزالة النافذة فوراً (استجابة بصرية فورية)
+            dialog.remove();
+
+            // 2. تحديث زر التفضيل فوراً (أصفر لامع مع نجمة حمراء)
+            const favoriteBtn = event.target.closest('.movie-card')?.querySelector('.btn-favorite');
+            if (favoriteBtn) {
+                favoriteBtn.classList.add('active');
+            }
+
+            // 3. عرض رسالة نجاح فوراً
+            showSuccessNotification(`✅ تمت إضافة الفيلم إلى قسم "${categoryLabel}"`);
+
+            // 4. إضافة الفيلم للبيانات (عملية سريعة)
             const favoriteMovie = { ...movie, id: 'fav-' + Date.now(), category: targetCategory, isFavorite: true, dateAdded: new Date().toISOString() };
             appData.movies.push(favoriteMovie);
             movie.isFavorite = true;
-            saveData();
-            updateCounters();
-            displayMovies();
-            dialog.remove();
-            alert(`تمت إضافة نسخة من الفيلم إلى قسم "${btn.textContent}"`);
+
+            // 5. الانتقال للصفحة الرئيسية فوراً (بدون انتظار أي عملية)
+            // استخدام setTimeout(0) لجعل المتصفح يحدث الواجهة أولاً
+            setTimeout(() => {
+                showSection('all');
+            }, 0);
+
+            // 6. حفظ البيانات في الخلفية (بعد الانتقال - non-blocking)
+            setTimeout(() => {
+                saveData().catch(err => console.error('Error saving data:', err));
+            }, 100);
         };
     });
 }
@@ -560,44 +1502,95 @@ function openEditModal(movieId, event) {
     populateCategorySelect(categorySelect, true);
     categorySelect.value = movie.category;
 
+    // Set hideFromAll checkbox
+    const hideFromAllCheckbox = document.getElementById('editMovieHideFromAll');
+    if (hideFromAllCheckbox) {
+        hideFromAllCheckbox.checked = movie.hideFromAll || false;
+    }
+
     const editModal = document.getElementById('editModal');
     editModal.classList.remove('hidden');
 
-    // Prevent clicks on the modal from affecting dropdown menus
     editModal.addEventListener('mousedown', function(e) {
         e.stopPropagation();
     });
 }
 
-function closeEditModal() { 
+function closeEditModal() {
     const editModal = document.getElementById('editModal');
-    editModal.classList.add('hidden'); 
+    editModal.classList.add('hidden');
 }
 
 function saveMovieEdit() {
     const movieId = document.getElementById('editMovieId').value;
     const movie = appData.movies.find(m => m.id === movieId);
     if (movie) {
+        // حفظ القيم القديمة للمقارنة
+        const oldHideFromAll = movie.hideFromAll || false;
+
+        // تحديث بيانات الفيلم
         movie.title = document.getElementById('editMovieName').value;
         movie.link = document.getElementById('editMovieLink').value;
         movie.imageUrl = document.getElementById('editMovieImage').value;
         movie.category = document.getElementById('editMovieCategory').value;
         movie.site = extractSiteName(movie.link);
-        saveData();
-        updateCounters();
-        displayMovies();
+
+        // Save hideFromAll status
+        const hideFromAllCheckbox = document.getElementById('editMovieHideFromAll');
+        if (hideFromAllCheckbox) {
+            movie.hideFromAll = hideFromAllCheckbox.checked;
+        }
+
+        // 1. إغلاق النافذة فوراً (استجابة بصرية فورية)
         closeEditModal();
+
+        // 2. عرض رسالة نجاح إذا تم تغيير حالة الإخفاء
+        const newHideFromAll = movie.hideFromAll || false;
+        if (oldHideFromAll !== newHideFromAll) {
+            if (newHideFromAll) {
+                showSuccessNotification('✅ تم إخفاء الفيلم من قسم "جميع الأفلام والمسلسلات"');
+            } else {
+                showSuccessNotification('✅ تم إظهار الفيلم في قسم "جميع الأفلام والمسلسلات"');
+            }
+        } else {
+            showSuccessNotification('✅ تم حفظ التعديلات');
+        }
+
+        // 3. تحديث العرض فوراً (بدون انتظار)
+        setTimeout(() => {
+            displayMovies();
+        }, 0);
+
+        // 4. حفظ البيانات في الخلفية (non-blocking)
+        setTimeout(() => {
+            saveData().catch(err => console.error('Error saving data:', err));
+            updateCounters();
+        }, 100);
     }
 }
 
 function deleteMovie() {
     const movieId = document.getElementById('editMovieId').value;
     if (confirm('هل أنت متأكد من حذف هذا الفيلم؟')) {
+        // 1. حذف الفيلم من البيانات
         appData.movies = appData.movies.filter(m => m.id !== movieId);
-        saveData();
-        updateCounters();
-        displayMovies();
+
+        // 2. إغلاق النافذة فوراً (استجابة بصرية فورية)
         closeEditModal();
+
+        // 3. عرض رسالة نجاح
+        showSuccessNotification('✅ تم حذف الفيلم بنجاح');
+
+        // 4. تحديث العرض فوراً (بدون انتظار)
+        setTimeout(() => {
+            displayMovies();
+        }, 0);
+
+        // 5. حفظ البيانات في الخلفية (non-blocking)
+        setTimeout(() => {
+            saveData().catch(err => console.error('Error saving data:', err));
+            updateCounters();
+        }, 100);
     }
 }
 
@@ -631,7 +1624,7 @@ function updatePagination(totalItems) {
 }
 
 function changePage(direction) {
-    const totalItems = appData.movies.filter(m => !(appData.settings.familyMode && (m.category.startsWith('r') || m.category.startsWith('s') || m.category.startsWith('x'))) && !m.hidden && (appData.currentSection === 'all' || m.category === appData.currentSection)).length;
+    const totalItems = appData.movies.filter(m => !(appData.settings.familyMode && privateCategories.includes(m.category)) && !m.hidden && (appData.currentSection === 'all' || m.category === appData.currentSection)).length;
     const totalPages = Math.ceil(totalItems / appData.itemsPerPage);
     if (direction === 'prev') appData.currentPage = Math.max(1, appData.currentPage - 1);
     else if (direction === 'next') appData.currentPage = Math.min(totalPages, appData.currentPage + 1);
@@ -644,7 +1637,7 @@ function changePage(direction) {
     if (moviesContainer && header) {
         const headerHeight = header.offsetHeight;
         const containerTop = moviesContainer.getBoundingClientRect().top + window.pageYOffset;
-        
+
         window.scrollTo({
             top: containerTop - headerHeight,
             behavior: 'smooth'
@@ -676,40 +1669,32 @@ function toggleControlPanel() {
         panel.classList.remove('hidden');
         populateSelects(true);
         updateHiddenSitesList();
+        updatePreferencesUI(); // تحديث واجهة التفضيلات
 
-        // Store reference to panel for later use
         window.activeControlPanel = panel;
 
-        // Prevent clicks on the panel from affecting dropdown menus
         panel.addEventListener('mousedown', function(e) {
             e.stopPropagation();
         });
 
-        // Prevent panel from being closed by clicking outside
-        // but don't interfere with dropdown menus
         const closePanelHandler = function(e) {
-            // Don't close if clicking inside the panel
             if (panel.contains(e.target)) {
                 return;
             }
 
-            // Check if clicking on a category dropdown button
             if (e.target.closest('.category-menu-btn')) {
                 return;
             }
 
-            // Close the panel
             panel.classList.add('hidden');
             document.removeEventListener('mousedown', closePanelHandler);
             window.activeControlPanel = null;
         };
 
-        // Add a small delay to prevent immediate closing
         setTimeout(() => {
             document.addEventListener('mousedown', closePanelHandler);
         }, 100);
 
-        // Initialize the first tab
         switchTab('protection');
     } else if (password) {
         alert('كلمة المرور غير صحيحة');
@@ -721,28 +1706,22 @@ function switchTab(tabName, event) {
         event.stopPropagation();
     }
 
-    // Remove active class from all tabs and panes
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-pane').forEach(pane => {
         pane.classList.remove('active');
-        // Force reflow to restart animation
         void pane.offsetWidth;
     });
 
-    // Find the clicked tab button and add active class
     const clickedTab = document.querySelector(`.tab-btn[onclick*="switchTab('${tabName}')"]`);
     if (clickedTab) {
         clickedTab.classList.add('active');
     }
 
-    // Add active class to corresponding pane with a small delay for animation
     const targetPane = document.getElementById(tabName + 'Tab');
     if (targetPane) {
-        // Use setTimeout to ensure the animation works properly
         setTimeout(() => {
             targetPane.classList.add('active');
 
-            // Initialize specific tab content if needed
             if (tabName === 'manageSections') {
                 populateSelects(true);
             } else if (tabName === 'manageSites') {
@@ -751,7 +1730,6 @@ function switchTab(tabName, event) {
         }, 10);
     }
 
-    // Return false to prevent any default action
     return false;
 }
 
@@ -770,11 +1748,107 @@ function toggleLoginPage() {
     saveData();
 }
 
-function toggleFamilyMode() {
-    appData.settings.familyMode = document.getElementById('familyModeToggle').checked;
+async function switchToFamilyMode() {
+    // This function only switches from full mode to family mode
+    if (!appData.settings.familyMode) {
+        appData.accessMode = 'family';
+        appData.settings.familyMode = true;
+        localStorage.setItem('app_login', JSON.stringify({ accessMode: 'family' }));
+        localStorage.setItem('app_family_mode', 'true');
+
+        saveData();
+
+        // Update the UI
+        const switchButton = document.getElementById('modeSwitchButton');
+        const familyModeBtn = document.getElementById('familyModeBtn');
+
+        document.body.classList.add('family-mode');
+        hidePrivateSections();
+        const titleElement = document.querySelector('.app-title');
+        if (titleElement) {
+            titleElement.style.background = 'none';
+            titleElement.style.webkitTextFillColor = 'green';
+            titleElement.style.color = 'green';
+            titleElement.textContent = '🎬 بيت الافلامV3';
+        }
+        if (switchButton) {
+            switchButton.textContent = 'تسجيل الدخول إلى الوضع الكامل';
+        }
+        if (familyModeBtn) {
+            familyModeBtn.classList.add('hidden');
+        }
+
+        // Refresh the display
+        displayMovies();
+        updateCounters();
+    }
+}
+
+async function switchMode() {
+    const panel = document.getElementById('controlPanel');
+
+    if (appData.settings.familyMode) {
+        // Switch to full mode
+        appData.accessMode = 'full';
+        appData.settings.familyMode = false;
+        localStorage.setItem('app_login', JSON.stringify({ accessMode: 'full' }));
+        localStorage.setItem('app_family_mode', 'false');
+    } else {
+        // Switch to family mode
+        appData.accessMode = 'family';
+        appData.settings.familyMode = true;
+        localStorage.setItem('app_login', JSON.stringify({ accessMode: 'family' }));
+        localStorage.setItem('app_family_mode', 'true');
+    }
+
     saveData();
-    alert('تم تغيير وضع العائلة. سيتم تطبيق التغييرات عند إعادة تحميل الصفحة.');
-    location.reload();
+
+    // Hide the control panel before re-initializing
+    if (panel) {
+        panel.classList.add('hidden');
+    }
+
+    // Update the UI without reloading
+    const switchButton = document.getElementById('modeSwitchButton');
+    const familyModeBtn = document.getElementById('familyModeBtn');
+
+    if (appData.settings.familyMode) {
+        document.body.classList.add('family-mode');
+        hidePrivateSections();
+        const titleElement = document.querySelector('.app-title');
+        if (titleElement) {
+            titleElement.style.background = 'none';
+            titleElement.style.webkitTextFillColor = 'green';
+            titleElement.style.color = 'green';
+            titleElement.textContent = '🎬 بيت الافلامV3';
+        }
+        if (switchButton) {
+            switchButton.textContent = 'تسجيل الدخول إلى الوضع الكامل';
+        }
+        if (familyModeBtn) {
+            familyModeBtn.classList.add('hidden');
+        }
+    } else {
+        document.body.classList.remove('family-mode');
+        showPrivateSections();
+        const titleElement = document.querySelector('.app-title');
+        if (titleElement) {
+            titleElement.style.background = 'none';
+            titleElement.style.webkitTextFillColor = 'red';
+            titleElement.style.color = 'red';
+            titleElement.textContent = '🎬 بيت الافلامV3';
+        }
+        if (switchButton) {
+            switchButton.textContent = 'تسجيل الدخول إلى الوضع العائلي';
+        }
+        if (familyModeBtn) {
+            familyModeBtn.classList.remove('hidden');
+        }
+    }
+
+    // Refresh the display
+    displayMovies();
+    updateCounters();
 }
 
 function exportAllData() {
@@ -837,7 +1911,6 @@ function toggleCategoryDropdown(categoryId, event) {
     event.stopPropagation();
     const dropdown = document.getElementById(categoryId);
 
-    // Always allow toggling dropdowns regardless of control panel state
     document.querySelectorAll('.sections-dropdown').forEach(dd => {
         if (dd.id !== categoryId) dd.classList.add('hidden');
     });
@@ -847,23 +1920,18 @@ function toggleCategoryDropdown(categoryId, event) {
             dropdown.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 50);
 
-        // Store reference to this dropdown
         window.activeDropdown = dropdown;
 
-        // Use mousedown instead of click to catch events earlier
         const clickOutsideHandler = (e) => {
-            // Check if clicking on control panel
             const controlPanel = window.activeControlPanel;
             if (controlPanel && !controlPanel.classList.contains('hidden') && controlPanel.contains(e.target)) {
                 return;
             }
 
-            // Check if clicking on another category button
             if (e.target.closest('.category-menu-btn') && !e.target.closest('.category-menu-btn').getAttribute('onclick').includes(categoryId)) {
                 return;
             }
 
-            // Check if clicking outside this dropdown
             if (!dropdown.contains(e.target) && !e.target.closest('.category-menu-btn')) {
                 dropdown.classList.add('hidden');
                 document.removeEventListener('mousedown', clickOutsideHandler);
@@ -878,7 +1946,6 @@ function setupHeaderScrollBehavior() {
     const header = document.querySelector('.app-header');
     window.addEventListener('scroll', () => {
         const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        // Hide header when scrolled down, show when at the top.
         header.style.transform = (scrollTop > 50) ? 'translateY(-100%)' : 'translateY(0)';
     });
 }
@@ -887,12 +1954,9 @@ function loadMoreResults() {
     const category = appData.currentSection;
     if (!category || category === 'all') return;
 
-    // Always try to load data from the category file in database_chunks
-    // This will fetch the complete category data and merge with existing data
     console.log(`Loading more data for category: ${category}`);
     dataWorker.postMessage({ command: 'load-category', payload: category });
 
-    // Update the load more button immediately to show loading state
     const loadMoreBtn = document.getElementById('loadMoreBtn');
     if (loadMoreBtn) {
         loadMoreBtn.disabled = true;
@@ -914,10 +1978,8 @@ function updateLoadMoreButton() {
     const totalCount = appData.categoryTotalCounts[category] || 0;
     loadMoreCounter.textContent = `${currentCount}`;
 
-    // Always show the load more button and counter for all categories except 'all'
     loadMoreContainer.style.display = 'flex';
 
-    // Always use the same button text and enable the button
     loadMoreBtn.disabled = false;
     loadMoreBtn.textContent = 'تحميل المزيد من البيانات';
 }
@@ -939,9 +2001,14 @@ function populateSelects(forControlPanel = false) {
         { value: 'selected_x', label: 'أفلام مختارة X' }, { value: 'thursday_night', label: 'ليلة الخميس' }
     ];
 
-    const categories = appData.accessMode === 'full' ? allCategories : allCategories.filter(c => !c.value.match(/^(r|s|x)/));
+    let categories = appData.accessMode === 'full' ? allCategories : allCategories.filter(c => !privateCategories.includes(c.value));
 
-    const selects = forControlPanel 
+    // Add 'all' section only for selectedSection (in control panel)
+    if (forControlPanel) {
+        categories = [{ value: 'all', label: 'جميع الأفلام والمسلسلات' }, ...categories];
+    }
+
+    const selects = forControlPanel
         ? ['bulkAddSection', 'manualMovieSection', 'selectedSection', 'targetSection', 'targetSectionForSite']
         : ['quickAddCategory'];
 
@@ -959,18 +2026,13 @@ function populateSelects(forControlPanel = false) {
             select.value = currentValue;
         }
     });
-    
-    if (forControlPanel) {
-        // Call filterSites to populate the site select with search functionality
-        filterSites();
 
-        // Restore the previously selected value if it exists
+    if (forControlPanel) {
+        filterSites();
         const siteSelect = document.getElementById('selectedSite');
         if (siteSelect && siteSelect.dataset.previousValue) {
             siteSelect.value = siteSelect.dataset.previousValue;
         }
-
-        // Store the current value for future restoration
         if (siteSelect) {
             siteSelect.dataset.previousValue = siteSelect.value;
         }
@@ -1006,22 +2068,252 @@ function populateCategorySelect(select, includeSpecial = false) {
     });
 }
 
+function getAllAvailableSections() {
+    // Return all available sections except 'all' and 'sites'
+    return [
+        'old_arabic', 'new_arabic', 'series', 'foreign1', 'foreign2', 'foreign3',
+        'franchises', 'indian', 'asian', 'horror', 'stars', 'various',
+        'selected1', 'selected2', 'favorites1', 'favorites2',
+        'r1', 'r2', 's1', 's2', 'x1', 'xsites',
+        'selected_r', 'selected_s', 'selected_x', 'thursday_night'
+    ];
+}
+
+function showAllSectionsCheckboxes() {
+    const section = document.getElementById('selectedSection').value;
+    if (section !== 'all') {
+        document.getElementById('allSectionsCheckboxesContainer').innerHTML = '';
+        return;
+    }
+
+    const allSections = getAllAvailableSections();
+    const categoryLabels = {
+        'old_arabic': 'الأفلام العربية القديمة',
+        'new_arabic': 'الأفلام العربية الجديدة',
+        'series': 'المسلسلات',
+        'foreign1': 'الأفلام الأجنبية 1',
+        'foreign2': 'الأفلام الأجنبية 2',
+        'foreign3': 'الأفلام الأجنبية 3',
+        'franchises': 'سلاسل الأفلام',
+        'indian': 'الأفلام الهندية',
+        'asian': 'الأفلام الآسيوية',
+        'horror': 'أفلام الرعب',
+        'stars': 'أفلام النجوم',
+        'various': 'الأفلام المتنوعة',
+        'selected1': 'أفلام مختارة 1',
+        'selected2': 'أفلام مختارة 2',
+        'favorites1': 'المفضلة 1',
+        'favorites2': 'المفضلة 2',
+        'r1': 'أفلام R1',
+        'r2': 'أفلام R2',
+        's1': 'أفلام S1',
+        's2': 'أفلام S2',
+        'x1': 'أفلام X1',
+        'xsites': 'X SITES',
+        'selected_r': 'أفلام مختارة R',
+        'selected_s': 'أفلام مختارة S',
+        'selected_x': 'أفلام مختارة X',
+        'thursday_night': 'ليلة الخميس'
+    };
+
+    const container = document.getElementById('allSectionsCheckboxesContainer');
+    container.innerHTML = '<h4>اختر الأقسام المسموح بعرضها في "جميع الأفلام والمسلسلات":</h4>';
+
+    const checkboxesDiv = document.createElement('div');
+    checkboxesDiv.style.cssText = 'display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0;';
+
+    allSections.forEach(sectionValue => {
+        const label = categoryLabels[sectionValue] || sectionValue;
+        const isAllowed = appData.allowedSections.includes(sectionValue);
+
+        const checkboxLabel = document.createElement('label');
+        checkboxLabel.style.cssText = 'display: flex; align-items: center; gap: 8px; cursor: pointer;';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = sectionValue;
+        checkbox.checked = isAllowed;
+        checkbox.style.cssText = 'cursor: pointer; width: 18px; height: 18px;';
+
+        const labelText = document.createElement('span');
+        labelText.textContent = label;
+
+        checkboxLabel.appendChild(checkbox);
+        checkboxLabel.appendChild(labelText);
+        checkboxesDiv.appendChild(checkboxLabel);
+    });
+
+    container.appendChild(checkboxesDiv);
+
+    // Add save button
+    const saveBtn = document.createElement('button');
+    saveBtn.textContent = 'حفظ الأقسام المختارة';
+    saveBtn.className = 'btn-primary';
+    saveBtn.onclick = saveAllowedSections;
+    container.appendChild(saveBtn);
+}
+
+function saveAllowedSections() {
+    const checkboxes = document.querySelectorAll('#allSectionsCheckboxesContainer input[type="checkbox"]');
+    const selectedSections = [];
+
+    checkboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+            selectedSections.push(checkbox.value);
+        }
+    });
+
+    if (selectedSections.length === 0) {
+        alert('الرجاء اختيار قسم واحد على الأقل');
+        return;
+    }
+
+    appData.allowedSections = selectedSections;
+
+    // حفظ في localStorage (للتوافق مع الإصدارات القديمة)
+    localStorage.setItem('app_allowed_sections', JSON.stringify(selectedSections));
+
+    // حفظ في configManager (للحفظ في config.json)
+    configManager.updateSetting('allowedSections', selectedSections);
+
+    saveData();
+    alert('تم حفظ الأقسام المختارة بنجاح');
+    displayMovies();
+}
+
+function showBlockedSitesCheckboxes() {
+    // Get all unique sites from movies
+    const allSites = [...new Set(appData.movies.map(m => m.site))].filter(site => site && site !== 'unknown').sort();
+
+    const container = document.getElementById('blockedSitesCheckboxesContainer');
+    if (!container) return;
+
+    container.innerHTML = '<h4>اختر المواقع الممنوعة من العرض في "جميع الأفلام والمسلسلات":</h4>';
+
+    // Add search input
+    const searchDiv = document.createElement('div');
+    searchDiv.style.cssText = 'margin: 10px 0;';
+
+    const searchInput = document.createElement('input');
+    searchInput.type = 'text';
+    searchInput.placeholder = 'ابحث عن موقع...';
+    searchInput.className = 'input-field';
+    searchInput.id = 'blockedSitesSearch';
+    searchInput.style.cssText = 'width: 100%; padding: 8px; margin-bottom: 10px;';
+
+    searchInput.addEventListener('input', function() {
+        filterBlockedSitesCheckboxes(this.value);
+    });
+
+    searchDiv.appendChild(searchInput);
+    container.appendChild(searchDiv);
+
+    // Create checkboxes container
+    const checkboxesDiv = document.createElement('div');
+    checkboxesDiv.id = 'blockedSitesCheckboxesDiv';
+    checkboxesDiv.style.cssText = 'display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; max-height: 300px; overflow-y: auto;';
+
+    allSites.forEach(site => {
+        const isBlocked = appData.blockedSites.includes(site);
+
+        const checkboxLabel = document.createElement('label');
+        checkboxLabel.className = 'site-checkbox-label';
+        checkboxLabel.style.cssText = 'display: flex; align-items: center; gap: 8px; cursor: pointer;';
+        checkboxLabel.setAttribute('data-site', site);
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = site;
+        checkbox.checked = isBlocked;
+        checkbox.style.cssText = 'cursor: pointer; width: 18px; height: 18px;';
+
+        const labelText = document.createElement('span');
+        labelText.textContent = site;
+
+        checkboxLabel.appendChild(checkbox);
+        checkboxLabel.appendChild(labelText);
+        checkboxesDiv.appendChild(checkboxLabel);
+    });
+
+    container.appendChild(checkboxesDiv);
+
+    // Add save button
+    const saveBtn = document.createElement('button');
+    saveBtn.textContent = 'حفظ المواقع الممنوعة';
+    saveBtn.className = 'btn-primary';
+    saveBtn.style.cssText = 'margin-top: 10px; width: 100%;';
+    saveBtn.onclick = saveBlockedSites;
+    container.appendChild(saveBtn);
+}
+
+function filterBlockedSitesCheckboxes(searchTerm) {
+    const labels = document.querySelectorAll('.site-checkbox-label');
+    const term = searchTerm.toLowerCase();
+
+    labels.forEach(label => {
+        const site = label.getAttribute('data-site');
+        if (site.toLowerCase().includes(term)) {
+            label.style.display = 'flex';
+        } else {
+            label.style.display = 'none';
+        }
+    });
+}
+
+function saveBlockedSites() {
+    const checkboxes = document.querySelectorAll('#blockedSitesCheckboxesDiv input[type="checkbox"]');
+    const blockedSites = [];
+
+    checkboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+            blockedSites.push(checkbox.value);
+        }
+    });
+
+    appData.blockedSites = blockedSites;
+
+    // حفظ في localStorage (للتوافق مع الإصدارات القديمة)
+    localStorage.setItem('app_blocked_sites', JSON.stringify(blockedSites));
+
+    // حفظ في configManager (للحفظ في config.json)
+    configManager.updateSetting('blockedSites', blockedSites);
+
+    saveData();
+    alert('تم حفظ المواقع الممنوعة بنجاح');
+    displayMovies();
+}
+
 function showSectionInfo() {
     const section = document.getElementById('selectedSection').value;
     const sectionInfoEl = document.getElementById('sectionInfo');
     if (!section) {
         sectionInfoEl.textContent = '';
+        document.getElementById('allSectionsCheckboxesContainer').innerHTML = '';
+        const blockedSitesContainer = document.getElementById('blockedSitesCheckboxesContainer');
+        if (blockedSitesContainer) blockedSitesContainer.innerHTML = '';
         return;
     }
+
+    // If 'all' section is selected, show checkboxes for allowed sections and blocked sites
+    if (section === 'all') {
+        showAllSectionsCheckboxes();
+        showBlockedSitesCheckboxes();
+        return;
+    }
+
     const count = appData.movies.filter(m => m.category === section && !m.hidden).length;
     const totalCount = appData.categoryTotalCounts[section] || 0;
     sectionInfoEl.textContent = `يحتوي هذا القسم على ${count} فيلم (من أصل ${totalCount} فيلم)`;
+    document.getElementById('allSectionsCheckboxesContainer').innerHTML = '';
+    const blockedSitesContainer = document.getElementById('blockedSitesCheckboxesContainer');
+    if (blockedSitesContainer) blockedSitesContainer.innerHTML = '';
 }
 
 function moveMovies() {
     const fromSection = document.getElementById('selectedSection').value;
     const toSection = document.getElementById('targetSection').value;
     if (!fromSection || !toSection || fromSection === toSection) return alert('الرجاء اختيار قسم مصدر وقسم هدف مختلفين');
+
     let count = 0;
     appData.movies.forEach(movie => {
         if (movie.category === fromSection) {
@@ -1029,8 +2321,20 @@ function moveMovies() {
             count++;
         }
     });
+
+    if (count === 0) {
+        return alert(`لا توجد أفلام محملة في قسم ${fromSection} لنقلها.`);
+    }
+
+    if (appData.categoryTotalCounts[fromSection] !== undefined) {
+        appData.categoryTotalCounts[toSection] = (appData.categoryTotalCounts[toSection] || 0) + count;
+        appData.categoryTotalCounts[fromSection] -= count;
+        if (appData.categoryTotalCounts[fromSection] < 0) appData.categoryTotalCounts[fromSection] = 0;
+    }
+
     saveData();
     updateCounters();
+    showSectionInfo();
     displayMovies();
     alert(`تم نقل ${count} فيلم من قسم ${fromSection} إلى قسم ${toSection}`);
 }
@@ -1040,8 +2344,14 @@ function deleteSectionMovies() {
     if (!section) return alert('الرجاء اختيار القسم');
     if (confirm(`هل أنت متأكد من حذف جميع الأفلام في قسم ${section}؟`)) {
         appData.movies = appData.movies.filter(m => m.category !== section);
+
+        if (appData.categoryTotalCounts.hasOwnProperty(section)) {
+            appData.categoryTotalCounts[section] = 0;
+        }
+
         saveData();
         updateCounters();
+        showSectionInfo();
         displayMovies();
         alert('تم حذف الأفلام بنجاح');
     }
@@ -1158,15 +2468,12 @@ function filterSites() {
     const siteSelect = document.getElementById('selectedSite');
     const allSites = [...new Set(appData.movies.map(m => m.site))].sort();
 
-    // Clear current options
     siteSelect.innerHTML = '<option value="">اختر الموقع</option>';
 
-    // Filter sites based on search input
-    const filteredSites = searchInput 
+    const filteredSites = searchInput
         ? allSites.filter(site => site.toLowerCase().includes(searchInput))
         : allSites;
 
-    // Add filtered sites to select
     filteredSites.forEach(site => {
         const option = document.createElement('option');
         option.value = site;
@@ -1174,7 +2481,6 @@ function filterSites() {
         siteSelect.appendChild(option);
     });
 
-    // If only one site matches, select it automatically
     if (filteredSites.length === 1) {
         siteSelect.value = filteredSites[0];
         showSiteInfo();
@@ -1340,4 +2646,208 @@ function manualAddMovie() {
     document.getElementById('manualMovieLink').value = '';
     document.getElementById('manualMovieImage').value = '';
     alert('تم إضافة الفيلم بنجاح');
+}
+
+// --- Config Management Functions ---
+
+/**
+ * تصدير الإعدادات الحالية
+ */
+function exportCurrentConfig() {
+    if (!configManagerInstance) {
+        alert('❌ نظام الإعدادات غير جاهز');
+        return;
+    }
+
+    saveCurrentConfig(); // حفظ الإعدادات الحالية أولاً
+    const success = configManagerInstance.exportConfig(configManagerInstance.getAllConfig());
+
+    if (success) {
+        alert('✅ تم تصدير الإعدادات بنجاح!\n\nيمكنك استيراد هذا الملف لاحقاً لاستعادة إعداداتك.');
+    }
+}
+
+/**
+ * تنزيل ملف config.json
+ */
+function downloadConfigTemplate() {
+    if (!configManagerInstance) {
+        alert('❌ نظام الإعدادات غير جاهز');
+        return;
+    }
+
+    saveCurrentConfig(); // حفظ الإعدادات الحالية أولاً
+    configManagerInstance.downloadConfigTemplate();
+}
+
+/**
+ * فتح نافذة اختيار ملف لاستيراد الإعدادات
+ */
+function importConfigFile() {
+    const fileInput = document.getElementById('configFileInput');
+    if (fileInput) {
+        fileInput.click();
+    }
+}
+
+/**
+ * معالجة استيراد ملف الإعدادات
+ */
+async function handleConfigFileImport(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!configManagerInstance) {
+        alert('❌ نظام الإعدادات غير جاهز');
+        return;
+    }
+
+    try {
+        const config = await configManagerInstance.importConfig(file);
+
+        // تطبيق الإعدادات المستوردة
+        applyConfigToAppData();
+
+        // إعادة تحميل الواجهة
+        await saveData();
+        updateCounters();
+        displayMovies();
+        populateSelects();
+
+        // تحديث حقول التفضيلات في لوحة التحكم
+        updatePreferencesUI();
+
+        alert('✅ تم استيراد الإعدادات بنجاح!\n\nتم تطبيق الإعدادات الجديدة.');
+
+        // إعادة تحميل الصفحة للتأكد من تطبيق جميع الإعدادات
+        if (confirm('هل تريد إعادة تحميل الصفحة لتطبيق جميع الإعدادات؟')) {
+            location.reload();
+        }
+    } catch (error) {
+        console.error('Error importing config:', error);
+        alert('❌ حدث خطأ أثناء استيراد الإعدادات\n\nتأكد من أن الملف صحيح.');
+    }
+
+    // إعادة تعيين input
+    event.target.value = '';
+}
+
+/**
+ * إعادة تعيين الإعدادات للافتراضية
+ */
+function resetConfigToDefaults() {
+    if (!configManagerInstance) {
+        alert('❌ نظام الإعدادات غير جاهز');
+        return;
+    }
+
+    if (!confirm('هل أنت متأكد من إعادة تعيين جميع الإعدادات للقيم الافتراضية؟\n\nسيتم فقدان جميع تخصيصاتك!')) {
+        return;
+    }
+
+    const config = configManagerInstance.resetToDefaults();
+    applyConfigToAppData();
+
+    // تحديث الواجهة
+    updatePreferencesUI();
+    updateCounters();
+    displayMovies();
+
+    alert('✅ تم إعادة تعيين الإعدادات للقيم الافتراضية');
+
+    // إعادة تحميل الصفحة
+    if (confirm('هل تريد إعادة تحميل الصفحة؟')) {
+        location.reload();
+    }
+}
+
+/**
+ * حفظ التفضيلات من لوحة التحكم
+ */
+function savePreferences() {
+    // جمع القيم من الحقول
+    const zoomLevel = parseInt(document.getElementById('defaultZoomLevel')?.value || 100);
+    const itemsPerPage = parseInt(document.getElementById('defaultItemsPerPage')?.value || 100);
+    const defaultSection = document.getElementById('defaultSection')?.value || 'all';
+    const cocktailMode = document.getElementById('defaultCocktailMode')?.checked || false;
+
+    // تحديث appData
+    appData.zoomLevel = zoomLevel;
+    appData.itemsPerPage = itemsPerPage;
+
+    // حفظ في ConfigManager
+    if (configManagerInstance) {
+        configManagerInstance.updateSetting('preferences.zoomLevel', zoomLevel);
+        configManagerInstance.updateSetting('preferences.itemsPerPage', itemsPerPage);
+        configManagerInstance.updateSetting('preferences.defaultSection', defaultSection);
+        configManagerInstance.updateSetting('preferences.cocktailMode', cocktailMode);
+    }
+
+    // حفظ في التخزين
+    saveData();
+
+    alert('✅ تم حفظ التفضيلات بنجاح!');
+}
+
+/**
+ * تطبيق التفضيلات فوراً
+ */
+function applyPreferencesNow() {
+    savePreferences();
+
+    // تطبيق التكبير
+    const zoomLevel = parseInt(document.getElementById('defaultZoomLevel')?.value || 100);
+    appData.zoomLevel = zoomLevel;
+    document.getElementById('zoomLevel').textContent = `${zoomLevel}%`;
+    document.documentElement.style.setProperty('--zoom-level', zoomLevel / 100);
+
+    // تطبيق عدد الأفلام
+    const itemsPerPage = parseInt(document.getElementById('defaultItemsPerPage')?.value || 100);
+    appData.itemsPerPage = itemsPerPage;
+
+    // إعادة عرض الأفلام
+    appData.currentPage = 1;
+    displayMovies();
+
+    alert('✅ تم تطبيق التفضيلات!');
+}
+
+/**
+ * تحديث واجهة التفضيلات من الإعدادات الحالية
+ */
+function updatePreferencesUI() {
+    // تحديث حقل التكبير
+    const zoomInput = document.getElementById('defaultZoomLevel');
+    if (zoomInput) {
+        zoomInput.value = appData.zoomLevel || 100;
+        updateZoomPreview(zoomInput.value);
+    }
+
+    // تحديث عدد الأفلام
+    const itemsInput = document.getElementById('defaultItemsPerPage');
+    if (itemsInput) {
+        itemsInput.value = appData.itemsPerPage || 100;
+    }
+
+    // تحديث القسم الافتراضي
+    const sectionInput = document.getElementById('defaultSection');
+    if (sectionInput && configManagerInstance) {
+        sectionInput.value = configManagerInstance.getSetting('preferences.defaultSection', 'all');
+    }
+
+    // تحديث وضع الكوكتيل
+    const cocktailInput = document.getElementById('defaultCocktailMode');
+    if (cocktailInput && configManagerInstance) {
+        cocktailInput.checked = configManagerInstance.getSetting('preferences.cocktailMode', false);
+    }
+}
+
+/**
+ * تحديث معاينة التكبير
+ */
+function updateZoomPreview(value) {
+    const preview = document.getElementById('zoomPreview');
+    if (preview) {
+        preview.textContent = value + '%';
+    }
 }

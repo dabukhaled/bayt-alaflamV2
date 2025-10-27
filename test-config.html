@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار نظام الإعدادات - بيت الأفلام V3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+        }
+
+        .test-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .test-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-right: 4px solid #667eea;
+        }
+
+        .test-item.success {
+            border-right-color: #28a745;
+            background: #d4edda;
+        }
+
+        .test-item.error {
+            border-right-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .test-item.warning {
+            border-right-color: #ffc107;
+            background: #fff3cd;
+        }
+
+        .test-item h3 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .test-item p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .test-item code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .status-badge.success {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-badge.error {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-badge.warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .config-preview {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .log-area {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 3px;
+        }
+
+        .log-entry.info {
+            color: #4fc3f7;
+        }
+
+        .log-entry.success {
+            color: #81c784;
+        }
+
+        .log-entry.error {
+            color: #e57373;
+        }
+
+        .log-entry.warning {
+            color: #ffb74d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 اختبار نظام الإعدادات</h1>
+            <p>بيت الأفلام V3 - Config Management System Test</p>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 حالة النظام</h2>
+            <div id="systemStatus"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 اختبارات الوظائف</h2>
+            <div class="button-group">
+                <button class="btn-primary" onclick="testLoadConfig()">📥 اختبار تحميل config.json</button>
+                <button class="btn-success" onclick="testSaveConfig()">💾 اختبار حفظ الإعدادات</button>
+                <button class="btn-warning" onclick="testExportConfig()">📤 اختبار التصدير</button>
+                <button class="btn-danger" onclick="testResetConfig()">🔄 اختبار إعادة التعيين</button>
+            </div>
+            <div id="testResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>👁️ معاينة الإعدادات الحالية</h2>
+            <button class="btn-primary" onclick="showCurrentConfig()">🔍 عرض الإعدادات</button>
+            <div id="configPreview"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📝 سجل العمليات</h2>
+            <button class="btn-warning" onclick="clearLog()">🗑️ مسح السجل</button>
+            <div class="log-area" id="logArea"></div>
+        </div>
+    </div>
+
+    <script src="config-manager.js"></script>
+    <script>
+        let configManager;
+        const logArea = document.getElementById('logArea');
+
+        function log(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            const timestamp = new Date().toLocaleTimeString('ar-EG');
+            entry.textContent = `[${timestamp}] ${message}`;
+            logArea.appendChild(entry);
+            logArea.scrollTop = logArea.scrollHeight;
+        }
+
+        function clearLog() {
+            logArea.innerHTML = '';
+            log('تم مسح السجل', 'info');
+        }
+
+        async function initSystem() {
+            log('بدء تهيئة النظام...', 'info');
+            
+            try {
+                configManager = new ConfigManager();
+                log('✅ تم إنشاء ConfigManager', 'success');
+                
+                await configManager.loadConfigFromFile();
+                log('✅ تم تحميل config.json', 'success');
+                
+                updateSystemStatus();
+                log('✅ النظام جاهز للاختبار', 'success');
+            } catch (error) {
+                log(`❌ خطأ في التهيئة: ${error.message}`, 'error');
+                updateSystemStatus(error);
+            }
+        }
+
+        function updateSystemStatus(error = null) {
+            const statusDiv = document.getElementById('systemStatus');
+            
+            if (error) {
+                statusDiv.innerHTML = `
+                    <div class="test-item error">
+                        <h3><span class="status-badge error">❌ خطأ</span> فشل تهيئة النظام</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const config = configManager.getAllConfig();
+            
+            statusDiv.innerHTML = `
+                <div class="test-item success">
+                    <h3><span class="status-badge success">✅ جاهز</span> ConfigManager</h3>
+                    <p>الإصدار: <code>${config.version || 'غير محدد'}</code></p>
+                    <p>عدد الإعدادات: <code>${Object.keys(config).length}</code></p>
+                </div>
+                <div class="test-item success">
+                    <h3><span class="status-badge success">✅ جاهز</span> localStorage</h3>
+                    <p>متاح ويعمل بشكل صحيح</p>
+                </div>
+                <div class="test-item ${config.settings ? 'success' : 'warning'}">
+                    <h3><span class="status-badge ${config.settings ? 'success' : 'warning'}">${config.settings ? '✅' : '⚠️'}</span> config.json</h3>
+                    <p>${config.settings ? 'تم التحميل بنجاح' : 'لم يتم العثور على الملف (سيتم استخدام الافتراضي)'}</p>
+                </div>
+            `;
+        }
+
+        async function testLoadConfig() {
+            log('🧪 بدء اختبار تحميل config.json...', 'info');
+            const resultsDiv = document.getElementById('testResults');
+            
+            try {
+                await configManager.loadConfigFromFile();
+                const config = configManager.getAllConfig();
+                
+                resultsDiv.innerHTML = `
+                    <div class="test-item success">
+                        <h3>✅ نجح اختبار التحميل</h3>
+                        <p>تم تحميل الإعدادات بنجاح</p>
+                        <p>الإعدادات المحملة: <code>${Object.keys(config).length}</code></p>
+                    </div>
+                `;
+                log('✅ نجح اختبار التحميل', 'success');
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="test-item error">
+                        <h3>❌ فشل اختبار التحميل</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                log(`❌ فشل اختبار التحميل: ${error.message}`, 'error');
+            }
+        }
+
+        function testSaveConfig() {
+            log('🧪 بدء اختبار حفظ الإعدادات...', 'info');
+            const resultsDiv = document.getElementById('testResults');
+            
+            try {
+                configManager.updateSetting('preferences.zoomLevel', 150);
+                configManager.updateSetting('preferences.itemsPerPage', 200);
+                
+                const zoomLevel = configManager.getSetting('preferences.zoomLevel');
+                const itemsPerPage = configManager.getSetting('preferences.itemsPerPage');
+                
+                if (zoomLevel === 150 && itemsPerPage === 200) {
+                    resultsDiv.innerHTML = `
+                        <div class="test-item success">
+                            <h3>✅ نجح اختبار الحفظ</h3>
+                            <p>تم حفظ واسترجاع الإعدادات بنجاح</p>
+                            <p>zoomLevel: <code>${zoomLevel}</code></p>
+                            <p>itemsPerPage: <code>${itemsPerPage}</code></p>
+                        </div>
+                    `;
+                    log('✅ نجح اختبار الحفظ', 'success');
+                } else {
+                    throw new Error('القيم المحفوظة لا تطابق القيم المتوقعة');
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="test-item error">
+                        <h3>❌ فشل اختبار الحفظ</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                log(`❌ فشل اختبار الحفظ: ${error.message}`, 'error');
+            }
+        }
+
+        function testExportConfig() {
+            log('🧪 بدء اختبار التصدير...', 'info');
+            const resultsDiv = document.getElementById('testResults');
+            
+            try {
+                const config = configManager.getAllConfig();
+                const success = configManager.exportConfig(config);
+                
+                if (success) {
+                    resultsDiv.innerHTML = `
+                        <div class="test-item success">
+                            <h3>✅ نجح اختبار التصدير</h3>
+                            <p>تم تصدير الإعدادات بنجاح</p>
+                            <p>تحقق من مجلد التنزيلات</p>
+                        </div>
+                    `;
+                    log('✅ نجح اختبار التصدير', 'success');
+                } else {
+                    throw new Error('فشل التصدير');
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="test-item error">
+                        <h3>❌ فشل اختبار التصدير</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                log(`❌ فشل اختبار التصدير: ${error.message}`, 'error');
+            }
+        }
+
+        function testResetConfig() {
+            log('🧪 بدء اختبار إعادة التعيين...', 'info');
+            const resultsDiv = document.getElementById('testResults');
+            
+            try {
+                const config = configManager.resetToDefaults();
+                
+                resultsDiv.innerHTML = `
+                    <div class="test-item success">
+                        <h3>✅ نجح اختبار إعادة التعيين</h3>
+                        <p>تم إعادة تعيين الإعدادات للقيم الافتراضية</p>
+                        <p>الإعدادات الافتراضية: <code>${Object.keys(config).length}</code></p>
+                    </div>
+                `;
+                log('✅ نجح اختبار إعادة التعيين', 'success');
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="test-item error">
+                        <h3>❌ فشل اختبار إعادة التعيين</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                log(`❌ فشل اختبار إعادة التعيين: ${error.message}`, 'error');
+            }
+        }
+
+        function showCurrentConfig() {
+            log('عرض الإعدادات الحالية...', 'info');
+            const previewDiv = document.getElementById('configPreview');
+            
+            try {
+                const config = configManager.getAllConfig();
+                const jsonString = JSON.stringify(config, null, 2);
+                
+                previewDiv.innerHTML = `
+                    <div class="config-preview">${escapeHtml(jsonString)}</div>
+                `;
+                log('✅ تم عرض الإعدادات', 'success');
+            } catch (error) {
+                previewDiv.innerHTML = `
+                    <div class="test-item error">
+                        <h3>❌ خطأ في عرض الإعدادات</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                log(`❌ خطأ في عرض الإعدادات: ${error.message}`, 'error');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // تهيئة النظام عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initSystem);
+    </script>
+</body>
+</html>
+

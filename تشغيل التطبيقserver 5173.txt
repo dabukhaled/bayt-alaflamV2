@@ -1,0 +1,5 @@
+# من مجلد المشروع
+# إن كان لديك Python:
+python -m http.server 5173
+# أو باستخدم http-server (Node) إن كان مثبتًا:
+npx http-server -p 5173

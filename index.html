@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بيت الافلامV2</title>
+    <title>بيت الافلامV3</title>
     <meta name="description" content="تطبيق عربي شامل لإدارة وعرض الأفلام والمسلسلات من مواقع متعددة">
     <link rel="stylesheet" href="style.css">
     <!-- JSZip for creating zip archive of database_chunks when exporting -->
@@ -11,10 +11,10 @@
 </head>
 <body>
     <!-- Login Page -->
-    <div id="loginPage" class="login-page">
+    <div id="loginPage" class="login-page hidden">
         <div class="login-container">
             <div class="login-header">
-                <h1>🎬بيت الافلامV2</h1>
+                <h1>🎬بيت الافلامV3</h1>
                 <p>الرجاء إدخال كلمة المرور للدخول</p>
             </div>
             <div class="login-form">
@@ -23,6 +23,34 @@
             </div>
         </div>
     </div>
+
+    <!-- Early Login Check Script - Runs immediately to prevent login page flash -->
+    <script>
+        (function() {
+            const savedLogin = localStorage.getItem('app_login');
+            const loginPageEnabled = localStorage.getItem('app_settings') ?
+                JSON.parse(localStorage.getItem('app_settings')).loginPageEnabled : true;
+
+            // If user has saved login data, keep login page hidden and show main app
+            if (savedLogin) {
+                console.log('✅ Early check: Found saved login, keeping login page hidden');
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+            }
+            // If login page is disabled, show main app
+            else if (!loginPageEnabled) {
+                console.log('✅ Early check: Login page disabled, showing main app');
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+            }
+            // Otherwise, show login page
+            else {
+                console.log('⏳ Early check: No saved login, showing login page');
+                document.getElementById('loginPage').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('hidden');
+            }
+        })();
+    </script>
 
     <!-- Loading Indicator -->
     <div id="loadingIndicator" class="loading-indicator hidden">
@@ -36,18 +64,38 @@
         </div>
     </div>
 
+    <!-- Numeric Progress Counter (Countdown Style) -->
+    <div id="numericProgressCounter" class="numeric-progress-counter hidden">
+        <div class="counter-container">
+            <div class="counter-circle">
+                <svg class="counter-ring" width="200" height="200">
+                    <circle class="counter-ring-bg" cx="100" cy="100" r="85" />
+                    <circle id="counterRingProgress" class="counter-ring-progress" cx="100" cy="100" r="85" />
+                </svg>
+                <div class="counter-content">
+                    <div id="counterPercentage" class="counter-percentage">0%</div>
+                    <div id="counterText" class="counter-text">جاري التحميل...</div>
+                    <div id="counterDetails" class="counter-details"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Main App -->
     <div id="mainApp" class="main-app hidden">
         <!-- Header -->
         <header class="app-header">
             <div class="header-content">
-                <h1 class="app-title">🎬 بيت الافلامV2</h1>
+                <h1 class="app-title">🎬 بيت الافلامV3</h1>
                 <div class="header-actions">
                     <button onclick="loadData()" class="btn-secondary" title="جلب البيانات">
                         🔄 جلب البيانات
                     </button>
                     <button onclick="toggleControlPanel()" class="btn-secondary" title="لوحة التحكم">
                         ⚙️ لوحة التحكم
+                    </button>
+                    <button id="familyModeBtn" onclick="switchToFamilyMode()" class="btn-family-mode hidden" title="الانتقال للوضع العائلي">
+                        ➡️ العائلي
                     </button>
                     <button onclick="logout()" class="btn-danger" title="تسجيل خروج">
                         🚪 خروج
@@ -217,7 +265,7 @@
         <!-- Search Bar -->
         <section class="search-bar">
             <div class="search-content">
-                <input type="text" id="searchInput" placeholder="🔍 ابحث عن فيلم أو مسلسل..." class="search-field">
+                <input type="text" id="searchInput" placeholder="🔍 ابحث عن فيلم أو مسلسل..." class="search-field" onkeypress="if(event.key==='Enter') searchInternal()">
                 <button onclick="searchInternal()" class="btn-search">بحث داخلي</button>
                 <button onclick="searchGoogle()" class="btn-search">بحث في Google</button>
                 <button onclick="searchYandex()" class="btn-search">بحث في Yandex</button>
@@ -236,6 +284,7 @@
                 
                 <div class="tabs">
                     <button class="tab-btn active" onclick="return switchTab('protection', event)">🔒 الحماية</button>
+                    <button class="tab-btn" onclick="return switchTab('preferences', event)">🎨 التفضيلات</button>
                     <button class="tab-btn" onclick="return switchTab('data', event)">💾 حفظ واستعادة</button>
                     <button class="tab-btn" onclick="return switchTab('addMovies', event)">➕ إضافة أفلام</button>
                     <button class="tab-btn" onclick="return switchTab('manageSections', event)">📂 إدارة الأقسام</button>
@@ -265,15 +314,78 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>الوضع العائلي (إخفاء الأقسام الخاصة):</label>
-                            <div class="toggle-switch">
-                                <input type="checkbox" id="familyModeToggle" onchange="toggleFamilyMode()">
-                                <label for="familyModeToggle" class="toggle-label"></label>
-                            </div>
+                            <label>التبديل بين الأوضاع:</label>
+                            <button id="modeSwitchButton" onclick="switchMode()" class="btn-primary"></button>
                         </div>
                     </div>
 
-                    <!-- Tab 2: Save & Restore Data -->
+                    <!-- Tab 2: Preferences -->
+                    <div id="preferencesTab" class="tab-pane">
+                        <h3>🎨 التفضيلات والإعدادات</h3>
+
+                        <div class="form-group">
+                            <h4>📋 إدارة ملف الإعدادات (config.json)</h4>
+                            <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">
+                                يمكنك حفظ إعداداتك الحالية في ملف config.json ونسخه مع مجلد التطبيق للحفاظ على تفضيلاتك
+                            </p>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button onclick="exportCurrentConfig()" class="btn-success">📥 تصدير الإعدادات الحالية</button>
+                                <button onclick="downloadConfigTemplate()" class="btn-primary">💾 حفظ كـ config.json</button>
+                                <button onclick="importConfigFile()" class="btn-info">📤 استيراد إعدادات</button>
+                                <button onclick="resetConfigToDefaults()" class="btn-warning">🔄 إعادة تعيين للافتراضي</button>
+                            </div>
+                            <input type="file" id="configFileInput" accept=".json" style="display: none;" onchange="handleConfigFileImport(event)">
+                        </div>
+
+                        <hr style="margin: 20px 0; border: 1px solid #ddd;">
+
+                        <div class="form-group">
+                            <h4>🔍 إعدادات العرض</h4>
+                            <label>مستوى التكبير الافتراضي:</label>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <input type="range" id="defaultZoomLevel" min="50" max="200" value="100"
+                                       oninput="updateZoomPreview(this.value)" style="flex: 1;">
+                                <span id="zoomPreview" style="min-width: 60px; font-weight: bold;">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>عدد الأفلام في الصفحة:</label>
+                            <select id="defaultItemsPerPage" class="input-field">
+                                <option value="50">50 فيلم</option>
+                                <option value="100" selected>100 فيلم</option>
+                                <option value="200">200 فيلم</option>
+                                <option value="500">500 فيلم</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>القسم الافتراضي عند الفتح:</label>
+                            <select id="defaultSection" class="input-field">
+                                <option value="all" selected>جميع الأفلام والمسلسلات</option>
+                                <option value="new_arabic">الأفلام العربية الجديدة</option>
+                                <option value="old_arabic">الأفلام العربية القديمة</option>
+                                <option value="series">المسلسلات</option>
+                                <option value="foreign1">الأفلام الأجنبية 1</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>وضع العرض الافتراضي:</label>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="defaultCocktailMode" checked>
+                                <label for="defaultCocktailMode" class="toggle-label"></label>
+                                <span style="margin-right: 10px;">وضع الكوكتيل (خليط من جميع الأقسام)</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button onclick="savePreferences()" class="btn-success">💾 حفظ التفضيلات</button>
+                            <button onclick="applyPreferencesNow()" class="btn-primary">✅ تطبيق الآن</button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Save & Restore Data -->
                     <div id="dataTab" class="tab-pane">
                         <h3>حفظ واستعادة البيانات</h3>
                         <div class="form-group">
@@ -321,6 +433,8 @@
                         <div class="form-group">
                             <select id="selectedSection" class="select-field" onchange="showSectionInfo()"></select>
                             <p id="sectionInfo"></p>
+                            <div id="allSectionsCheckboxesContainer" style="margin-top: 15px;"></div>
+                            <div id="blockedSitesCheckboxesContainer" style="margin-top: 20px;"></div>
                         </div>
                         <div class="form-group">
                             <label>نقل الأفلام إلى قسم آخر:</label>
@@ -397,6 +511,7 @@
         <div class="display-controls">
             <label>ترتيب حسب:</label>
             <select id="sortBy" class="select-field" onchange="handleSortChange()">
+                <option value="cocktail">كوكتيل الأفلام</option>
                 <option value="date_desc">تاريخ الإضافة (الأحدث)</option>
                 <option value="date_asc">تاريخ الإضافة (الأقدم)</option>
                 <option value="name_asc">الاسم (أ-ي)</option>
@@ -464,6 +579,12 @@
                     <label>القسم:</label>
                     <select id="editMovieCategory" class="select-field"></select>
                 </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="editMovieHideFromAll" style="cursor: pointer; width: 18px; height: 18px;">
+                        <span>إخفاء من قسم "جميع الأفلام والمسلسلات" فقط</span>
+                    </label>
+                </div>
             </div>
             <div class="modal-footer">
                 <button onclick="saveMovieEdit()" class="btn-success">حفظ التغييرات</button>
@@ -473,6 +594,10 @@
         </div>
     </div>
 
+    <!-- تحميل نظام إدارة التخزين والإعدادات أولاً -->
+    <script src="storage-manager.js"></script>
+    <script src="config-manager.js"></script>
+    <!-- ثم تحميل السكريبت الرئيسي -->
     <script src="script.js"></script>
 </body>
 </html>

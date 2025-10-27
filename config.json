@@ -1,0 +1,60 @@
+{
+  "_comment": "ملف الإعدادات الافتراضية - بيت الأفلام V3",
+  "_instructions": "ضع هذا الملف في نفس مجلد التطبيق (index.html) للحفاظ على إعداداتك عند نسخ المجلد",
+  "_usage": "يمكنك تعديل القيم حسب رغبتك، ثم حفظ الملف باسم config.json",
+  "settings": {
+    "fullPassword": "5555",
+    "familyPassword": "565999",
+    "loginPageEnabled": true,
+    "familyMode": false,
+    "showSpecialSections": false,
+    "viewMode": "grid",
+    "sortBy": "date",
+    "itemsPerPage": 50,
+    "openMoviesExternally": false
+  },
+  "preferences": {
+    "zoomLevel": 100,
+    "itemsPerPage": 100,
+    "defaultSection": "all",
+    "cocktailMode": true,
+    "defaultSortBy": "cocktail"
+  },
+  "allowedSections": [
+    "old_arabic",
+    "new_arabic",
+    "series",
+    "foreign1",
+    "foreign2",
+    "foreign3",
+    "franchises",
+    "indian",
+    "asian",
+    "horror",
+    "stars",
+    "various",
+    "selected1",
+    "selected2",
+    "r1",
+    "r2",
+    "s1",
+    "s2",
+    "x1",
+    "thursday_night"
+  ],
+  "blockedSites": [],
+  "display": {
+    "showHiddenMovies": false,
+    "showPrivateCategories": false,
+    "autoLoadOnStartup": true,
+    "checkUpdatesOnStartup": true
+  },
+  "advanced": {
+    "updateCheckDelay": 3000,
+    "workerFetchDelay": 100,
+    "batchSize": 100,
+    "enableDebugLogs": false
+  },
+  "_version": "3.0.0",
+  "_lastModified": "2025-10-27T08:16:33.281Z"
+}
